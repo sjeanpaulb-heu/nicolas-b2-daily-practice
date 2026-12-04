@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Nicolas | Daily practice: 20 minutes a day to B2</title>
+<style>
+:root{
+  --ink:#13202B; --ink2:#243542; --paper:#F2F5EF; --card:#FFFFFF; --line:#D3DBD0; --edge:#75857D;
+  --green:#0A7A4E; --green-d:#075C3B; --lime:#C6F135; --amber:#7A4A00; --red:#8F1D16; --muted:#46565F; --blue:#1B4FD8;
+  --r:14px;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
+h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.01em}
+p{margin:.5em 0}
+a{color:var(--green-d);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lime);color:var(--ink);padding:10px 14px;border-radius:8px;font-weight:700;z-index:10}
+.skip:focus{left:8px}
+.small{font-size:.88rem;color:var(--muted)}
+
+/* header: the battery */
+.top{background:var(--ink);color:#fff;padding:26px 16px 22px}
+.top :focus-visible{outline-color:var(--lime)}
+.top-in,main,footer{max-width:780px;margin:0 auto}
+.eyebrow{font:600 .78rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin:0 0 8px}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;letter-spacing:-.025em}
+.goal{color:#DDE6E0;max-width:62ch;margin:10px 0 16px}
+.goal strong{color:#fff}
+.meters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.meter{background:var(--ink2);border-radius:10px;padding:8px 14px;min-width:104px}
+.meter b{display:block;font:700 1.35rem/1.2 var(--mono);color:var(--lime)}
+.meter span{font-size:.82rem;color:#DDE6E0}
+.meters.light .meter{background:#EAF0E6}
+.meters.light .meter b{color:var(--green-d)}
+.meters.light .meter span{color:var(--muted)}
+.cells{list-style:none;display:flex;gap:4px;margin:0;padding:5px;border:2px solid #5E7281;border-radius:10px;position:relative;max-width:560px}
+.cells::after{content:"";position:absolute;right:-9px;top:30%;height:40%;width:6px;background:#5E7281;border-radius:0 4px 4px 0}
+.cell{flex:1;height:28px;border-radius:5px;background:var(--ink2);display:grid;place-items:center;font:600 .72rem var(--mono);color:#B9C6CE}
+.cell.full{background:var(--lime);color:var(--ink)}
+.cell.now{box-shadow:inset 0 0 0 2px var(--lime)}
+.cell.full.now{box-shadow:inset 0 0 0 2px var(--ink)}
+.date{font:500 .85rem var(--mono);color:#DDE6E0;margin:12px 0 0}
+
+main{padding:8px 16px 30px}
+.dayhead{padding:22px 0 6px}
+.kicker{font:600 .82rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.lvl{display:inline-block;background:var(--ink);color:var(--lime);border-radius:99px;padding:1px 9px;font:700 .75rem var(--mono);letter-spacing:0;text-transform:none;margin:0 4px}
+.dayhead h2{font-size:clamp(1.45rem,4.4vw,2rem);font-weight:800;letter-spacing:-.02em}
+.situation{font-size:1.06rem;max-width:60ch}
+.why-day{border-left:4px solid var(--lime);padding:6px 12px;background:#fff;border-radius:0 10px 10px 0}
+.hw{background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;margin:14px 0 8px}
+.todo{list-style:none;counter-reset:t;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.todo li{counter-increment:t;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.9rem}
+.todo li::before{content:counter(t) " ";font:700 .8rem var(--mono);color:var(--green-d)}
+.todo span{font:500 .78rem var(--mono);color:var(--muted)}
+
+.block,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:18px 0}
+.bhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:38px;height:38px;border-radius:9px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font:800 1.05rem var(--mono)}
+.block h3{font-size:1.18rem;font-weight:750}
+.time{font:600 .76rem var(--mono);background:#EAF0E6;color:var(--ink);border-radius:99px;padding:2px 9px;vertical-align:middle;white-space:nowrap}
+.action{margin:4px 0 0;color:var(--ink)}
+details.fr{margin:8px 0 12px;border-left:4px solid var(--lime);background:#F6F9EC;border-radius:0 10px 10px 0;padding:6px 12px}
+details.fr summary,details.script summary{cursor:pointer;font-weight:600;font-size:.93rem;color:var(--green-d);padding:4px 0}
+details.fr[open] summary{margin-bottom:4px}
+details.fr ol,details.fr ul{margin:.3em 0;padding-left:1.3em}
+details.script{margin-top:8px;border:1px dashed var(--edge);border-radius:10px;padding:6px 12px}
+
+.tag{display:inline-block;font:700 .72rem var(--mono);letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:2px 8px;margin-right:4px}
+.tag.human{background:var(--lime);color:var(--ink)}
+.tag.synth{background:#E4E9F7;color:#1C2C6B}
+.rec{font-size:.95rem;margin:10px 0 6px}
+.notice{background:#FFF6DB;border:1px solid #D9B44A;color:#4A3200;border-radius:10px;padding:10px 12px;font-size:.95rem}
+.notice a{color:#4A3200;font-weight:700}
+.audiobar,.voicebar,.row,.rate,.ticks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.voicebar{margin:10px 0}
+.range,.play{font:700 .92rem var(--mono);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.range{background:#EAF0E6;display:inline-block}
+.play{background:var(--ink);color:#fff;border:0;min-height:40px;cursor:pointer}
+.hint{font-size:.85rem;color:var(--muted)}
+.speed,.ratebtn{min-height:40px;min-width:58px;border:2px solid var(--ink);background:#fff;border-radius:99px;padding:4px 14px;font-weight:650;cursor:pointer}
+.speed[aria-pressed="true"],.ratebtn[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
+.where{margin:0 0 6px}
+.item{border-top:1px dashed var(--line);padding:14px 0 4px;margin-top:12px}
+.chip{display:inline-block;font:700 .74rem var(--mono);text-transform:uppercase;letter-spacing:.03em;background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;margin:0 0 6px}
+.q,.task{font-weight:600}
+.task{font-size:1.06rem;background:#F6F9EC;border-radius:10px;padding:12px 14px}
+.wrong{font-weight:400;background:#FDECEA;color:var(--red);border-radius:6px;padding:1px 6px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;min-height:44px}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#F6F9EC}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none;margin:2px 0 0}
+.line,textarea,select{width:100%;padding:10px 12px;border:2px solid var(--edge);border-radius:10px;background:#fff;min-height:44px}
+textarea{resize:vertical}
+select{width:auto;max-width:100%}
+select[aria-invalid="true"]{border-color:var(--red);background:#FDECEA}
+.gap{width:7.5em;max-width:40vw;border:0;border-bottom:3px solid var(--ink);background:#F6F9EC;border-radius:6px 6px 0 0;padding:3px 8px;margin:2px 4px;font-weight:700;text-align:center}
+.gapline{line-height:2.3}
+.lbl{display:block;font-weight:600;margin:14px 0 4px}
+.tick{display:inline-flex;gap:8px;align-items:flex-start;font-size:.95rem;cursor:pointer;min-height:32px}
+.btn{min-height:44px;padding:9px 16px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-weight:650;cursor:pointer}
+.btn.small{min-height:40px;padding:6px 14px}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ghost{border-color:var(--edge)}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.55;cursor:default}
+.link{background:none;border:0;padding:0;color:var(--green-d);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.row{margin-top:10px}
+.fb{margin-top:8px;padding:9px 12px;border-radius:10px}
+.fb:empty{display:none}
+.fb.ok{background:#E3F3E8;color:#0B4A2D}
+.fb.no{background:#FDECEA;color:var(--red)}
+.fb.warn{background:#FFF6DB;color:#4A3200}
+.fb .link{color:inherit}
+.why,.ans{display:inline}
+.ans{font-weight:700}
+
+.phrases,.shadow,.syn,.plain,.daylist{list-style:none;margin:0;padding:0}
+.phrases li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.phrases .en{font-size:1.06rem;font-weight:600}
+.tts{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:1rem;cursor:pointer}
+.shadow li{border-top:1px dashed var(--line);padding:12px 0}
+.say{font-size:1.06rem;margin:4px 0 6px}
+.ticks{gap:18px}
+.dict{padding-left:1.4em;margin:0}
+.dict li{padding:8px 0}
+.dictrow{display:flex;gap:10px;align-items:center}
+.syn li{display:grid;grid-template-columns:minmax(8em,1fr) auto minmax(9em,1.3fr);gap:10px;align-items:center;padding:6px 0}
+.syn label{font-weight:650}
+.syn select{width:100%}
+.order .built{min-height:52px;border:2px dashed var(--edge);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.order .bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:44px}
+.chunk{min-height:40px;border:2px solid var(--ink);background:#fff;border-radius:8px;padding:4px 12px;font-weight:650;cursor:pointer}
+.chunk.on{background:var(--ink);color:#fff}
+.ph{color:var(--muted);padding:0 8px;font-size:.92rem}
+.selfcheck{margin-top:14px;display:grid;gap:4px}
+.timer{font:700 1rem var(--mono)}
+.rate{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.rate>span{font-weight:650;margin-right:4px}
+.banner{border-radius:10px;padding:10px 14px;margin:10px 0}
+.banner.info{background:#EAEFFC;border-left:4px solid var(--blue);border-radius:0 10px 10px 0}
+.banner.done{background:var(--lime);color:var(--ink)}
+.banner.done a,.banner.done .link{color:var(--ink)}
+.banner p{margin:.25em 0}
+.end{border:2px solid var(--ink)}
+.end h3{margin-bottom:6px}
+
+.panel{padding:0}
+.panel summary{cursor:pointer;padding:14px 18px;list-style-position:inside}
+.panel summary h2{display:inline;font-size:1.08rem;font-weight:750}
+.pbody{padding:0 18px 16px}
+.pbody h3{font-size:1rem;margin:14px 0 4px}
+.tbl{width:100%;border-collapse:collapse;font-size:.94rem;margin:10px 0}
+.tbl caption{text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:4px}
+.tbl th,.tbl td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl thead th{font:700 .74rem var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.tbl tbody th{font-weight:650}
+.scroll{overflow-x:auto}
+.fixed{background:var(--lime);border-radius:6px;padding:1px 8px;font-weight:700}
+.plain li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.daylist li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.rules{padding-left:1.3em;margin:.4em 0}
+.rules li{margin:.35em 0}
+footer{padding:6px 16px 40px;font-size:.86rem;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;max-width:min(92vw,520px);opacity:0;pointer-events:none;z-index:20}
+#toast.show{opacity:1}
+
+@media (max-width:520px){
+  body{font-size:16px}
+  .block{padding:14px}
+  .phrases li{grid-template-columns:auto 1fr}
+  .phrases .tick{grid-column:2}
+  .syn li{grid-template-columns:1fr;gap:2px}
+  .syn span{display:none}
+  .meter{min-width:0;flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .top{background:#fff;color:#000;padding:0 0 8pt}
+  .eyebrow,.meter b{color:#000}
+  .goal,.date,.meter span{color:#000}
+  .meter,.cell{background:#fff;border:1px solid #000;color:#000}
+  .cell.full{background:#ccc}
+  .skip,#toast,#panels,.rate,.row,.audiobar,.voicebar,.tts,.todo,.link,.end,details.script,.notice a{display:none!important}
+  .block{break-inside:avoid;border:1px solid #000;margin:10pt 0}
+  .hw{background:#fff;color:#000;border:1px solid #000}
+  .num,.chip,.lvl{background:#fff;color:#000;border:1px solid #000}
+  a{color:#000;text-decoration:none}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#today">Skip to today's practice</a>
+<header class="top"><div class="top-in" id="top"></div></header>
+<main>
+  <div id="today"></div>
+  <div id="panels"></div>
+  <noscript><p>This page needs JavaScript to save your answers and to choose your day.</p></noscript>
+</main>
+<footer>
+  <p>Daily practice page for Nicolas · Fluency Blocks · Le Cercle des Langues · Stephen J. Blackman. Audio: ELLLO (elllo.org) and VOA Learning English (learningenglish.voanews.com), real speakers. The synthetic voice is a computer voice, used only for phrases and dictation. Your answers stay on this device until you send them yourself.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ======================================================================
+   DATA BLOCK · STEPHEN EDITS HERE · everything the page shows comes from here
+   ----------------------------------------------------------------------
+   HOW TO UPDATE THIS LIVING DOCUMENT
+   1. Link a recording: paste the audio file address in recordings.R1.audioUrl
+      (and the original page in pageUrl). The play, loop and speed buttons
+      then appear by themselves. Empty = "to be linked by Stephen".
+   2. Add a day: copy one { ... } block in "days", change id and content,
+      keep the same field names. Ranges are "m:ss" strings.
+      src: "cahier" = a play range that exists in the 7-day cahier.
+      src: "script" = built from two script timestamps of the cahier.
+   3. Add a mistake item: add a line in "mistakePool" and put its id in a
+      day's "drill" list.
+   4. Update the profile or the changelog: edit "profile" and "version".
+   Text rules: no invented audio, no invented quote, no invented timestamp.
+   ====================================================================== */
+const DATA = {
+  version: {
+    number: "2.0",
+    date: "2026-12-04",
+    changes: [
+      { date: "2026-12-04", version: "2.0", items: [
+        "New daily page, built from your 7-day cahier \"B2 in 8 weeks: 7 days of listening and syntax\".",
+        "12 days of about 20 minutes, from B1 to B2, on your future role: battery programme, milestones, suppliers, risk, budget, status updates, meetings, stakeholders, fast speech.",
+        "New sections: essential phrases, dictation, synonyms, \"My mistakes\" drill, speaking task with self-check.",
+        "New: the page adapts to your ratings and your errors.",
+        "Audio: same recordings and same time ranges as the cahier."
+      ] },
+      { date: "", version: "1.0", items: [
+        "First cahier: \"B2 in 8 weeks: 7 days of listening and syntax\" (7 days of 40 minutes)."
+      ] }
+    ]
+  },
+
+  profile: {
+    name: "Nicolas",
+    address: "vous",
+    level: "about B1 (re-assessed 21 November)",
+    target: "B2 in 2 months",
+    goal: "Programme manager in energy and batteries, early 2027.",
+    goals: ["confident professional speaking", "project-management and meeting language", "battery vocabulary", "fast, varied English"],
+    weakPoints: ["separate the words in connected speech (you understand every word in the script)", "build your vocabulary"],
+    method: "Fluency Blocks: essential phrases, listening, shadowing, personalised learning, adaptation."
+  },
+
+  settings: {
+    email: "stephen.b.lecercledeslangues@gmail.com",
+    teacher: "Stephen",
+    storageKey: "fb-nicolas-daily-v2",
+    cahierUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/",
+    ttsLang: "en-GB",
+    minutes: 20
+  },
+
+  /* Real recordings, exactly as named in the cahier. No address was in the source text. */
+  recordings: {
+    R1: { source: "ELLLO", title: "Views #632 \"Big vs. Small Company\"", length: "2:07", voices: "2 speakers", cahierDay: 1, audioUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/audio/day1.mp3", pageUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/" },
+    R2: { source: "VOA Learning English", title: "\"US Aims to Increase Battery Production\"", length: "5:41", voices: "news report", cahierDay: 2, audioUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/audio/day2.mp3", pageUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/" },
+    R3: { source: "ELLLO", title: "Mixer #82 \"Cars and the Future\"", length: "2:14", voices: "5 voices", cahierDay: 3, audioUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/audio/day3.mp3", pageUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/" },
+    R4: { source: "VOA Learning English", title: "\"Could Solid-State Batteries Improve EVs?\"", length: "5:08", voices: "technical news", cahierDay: 4, audioUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/audio/day4.mp3", pageUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/" },
+    R5: { source: "ELLLO", title: "Advanced #11 \"Do you have deadlines at your job?\"", length: "1:27", voices: "fast speaker", cahierDay: 5, audioUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/audio/day5.mp3", pageUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/" },
+    R6: { source: "ELLLO", title: "#1531 \"Is technology making life better or worse?\"", length: "4:30", voices: "interview", cahierDay: 6, audioUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/audio/day6.mp3", pageUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/" },
+    R7: { source: "VOA Learning English", title: "\"Pumped Storage: The World's Largest Battery?\"", length: "5:47", voices: "energy storage report", cahierDay: 7, audioUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/audio/day7.mp3", pageUrl: "https://nicolas-b2-week-listening-syntax.netlify.app/" }
+  },
+
+  /* The six mistakes recorded in the profile (4 December 2026). */
+  mistakeTypes: {
+    just: { label: "just + finished time",
+      rule: "\"I have just finished\" = a moment ago. No finished time with it. With yesterday, last week or on Monday: past simple, no \"have just\".",
+      fr: "« I have just finished » = je viens de finir. Jamais avec « yesterday », « last week », « on Monday ». Avec un moment fini : prétérit, sans « have just » (« I finished it yesterday »)." },
+    order: { label: "word order",
+      rule: "Verb + object first, then with whom, then when: organise a meeting with the team on Friday.",
+      fr: "Le complément d'objet suit directement le verbe : « organise a meeting with the team », et non « organise with the team a meeting ». Ensuite avec qui, puis quand." },
+    set: { label: "set / set up",
+      rule: "set a deadline, a date, a target (no \"up\"). set up a meeting, a team, a test bench (= organise, install).",
+      fr: "« set a deadline » = fixer une échéance, sans « up ». « set up » = mettre en place, organiser : a meeting, a team, a test bench." },
+    fin: { label: "I've finished",
+      rule: "No time in the sentence: I've finished (have + past participle). Finished time: I finished it last Monday.",
+      fr: "Pas de moment précis : « I've finished the report » (have + participe passé). Moment fini (yesterday, last Monday) : « I finished »." },
+    cap: { label: "capital on days",
+      rule: "Days always take a capital letter: Monday, Wednesday, Friday.",
+      fr: "Les jours prennent toujours une majuscule en anglais : Monday, Wednesday, Friday." },
+    qm: { label: "question mark",
+      rule: "Every question ends with a question mark: Can you confirm the date?",
+      fr: "Toute question se termine par un point d'interrogation, même courte, même dans un e-mail : « Can you confirm the date? »" }
+  },
+
+  /* kinds: mc (choose), gap (write the word), order (tap the parts), fix (rewrite the sentence) */
+  mistakePool: [
+    { id: "just1", type: "just", kind: "mc", q: "Which sentence is correct?", options: ["I have just sent the report yesterday.", "I sent the report yesterday.", "I just have sent the report yesterday."], answer: 1, why: "Yesterday is a finished time: past simple, no \"have just\"." },
+    { id: "just2", type: "just", kind: "gap", text: "I ___ just finished the risk review. (one word, no time in the sentence)", answers: [["have", "'ve", "ve"]], why: "have just + past participle = a moment ago." },
+    { id: "just3", type: "just", kind: "mc", q: "The supplier called one minute ago. Which sentence is correct?", options: ["The supplier has just called.", "The supplier has just called at 9 o'clock.", "The supplier just has called."], answer: 0, why: "have just + past participle, and no finished time." },
+    { id: "just4", type: "just", kind: "fix", wrong: "We have just tested the cells last week.", answers: ["We tested the cells last week.", "We have just tested the cells.", "We've just tested the cells."], why: "Last week is a finished time: past simple. With no time: We have just tested the cells." },
+    { id: "just5", type: "just", kind: "mc", q: "Which sentence is correct?", options: ["I have just spoken to the client.", "I have just spoken to the client yesterday.", "I have just spoke to the client."], answer: 0, why: "have just + past participle (spoken), no finished time." },
+    { id: "just6", type: "just", kind: "fix", wrong: "I have just received the test results on Monday.", answers: ["I received the test results on Monday.", "I have just received the test results.", "I've just received the test results."], why: "On Monday is a finished time: I received. With no time: I have just received." },
+
+    { id: "order1", type: "order", kind: "order", chunks: ["I will organise", "a meeting", "with the team", "on Friday."], answers: ["I will organise a meeting with the team on Friday."], why: "Verb + object first (organise a meeting), then with whom, then when." },
+    { id: "order2", type: "order", kind: "mc", q: "Which word order is correct?", options: ["We discussed with the supplier the delay.", "We discussed the delay with the supplier.", "We discussed with the supplier about the delay."], answer: 1, why: "Verb + object first: discussed the delay. Then with whom." },
+    { id: "order3", type: "order", kind: "order", chunks: ["Can you send", "the test report", "to the client", "today?"], answers: ["Can you send the test report to the client today?"], why: "Verb + object first (send the test report), then to whom, then when." },
+    { id: "order4", type: "order", kind: "fix", wrong: "I presented to the steering committee the budget.", answers: ["I presented the budget to the steering committee."], why: "Verb + object first: presented the budget. Then to whom." },
+    { id: "order5", type: "order", kind: "order", chunks: ["She explained", "the risk", "to the stakeholders", "very clearly."], answers: ["She explained the risk to the stakeholders very clearly."], why: "Verb + object first: explained the risk. Then to whom." },
+    { id: "order6", type: "order", kind: "mc", q: "Which word order is correct?", options: ["Let's organise with the team a meeting next week.", "Let's organise a meeting with the team next week.", "Let's organise next week with the team a meeting."], answer: 1, why: "organise a meeting with the team: object, then with whom, then when." },
+
+    { id: "set1", type: "set", kind: "mc", q: "We need to ___ a deadline for the test report.", options: ["set", "set up", "put up"], answer: 0, why: "set a deadline, without \"up\"." },
+    { id: "set2", type: "set", kind: "mc", q: "We will ___ a new test bench this month.", options: ["set up", "set", "set on"], answer: 0, why: "set up = install, organise (a test bench, a meeting, a team)." },
+    { id: "set3", type: "set", kind: "gap", text: "The client has ___ a deadline: the samples must arrive by Friday. (one word)", answers: [["set"]], why: "set a deadline. The past participle of set is set." },
+    { id: "set4", type: "set", kind: "fix", wrong: "We set up a deadline for the supplier.", answers: ["We set a deadline for the supplier."], why: "set a deadline, without \"up\"." },
+    { id: "set5", type: "set", kind: "mc", q: "Which sentence is correct?", options: ["They set up the deadline for March.", "They set the deadline for March.", "They setted the deadline for March."], answer: 1, why: "set a deadline, no \"up\". The past of set is set." },
+    { id: "set6", type: "set", kind: "gap", text: "Last year the company set ___ a new battery team. (one word)", answers: [["up"]], why: "set up a team = create and organise it." },
+
+    { id: "fin1", type: "fin", kind: "mc", q: "There is no time in the sentence. Which is correct?", options: ["I've finished the status report.", "I've finish the status report.", "I finish the status report."], answer: 0, why: "have + past participle: I've finished." },
+    { id: "fin2", type: "fin", kind: "mc", q: "\"___ the presentation last Monday.\"", options: ["I finished", "I've finished"], answer: 0, why: "Last Monday is a finished time: past simple." },
+    { id: "fin3", type: "fin", kind: "gap", text: "Good news: I ___ finished the budget review. (one word)", answers: [["have", "'ve", "ve"]], why: "No time, result now: I have finished." },
+    { id: "fin4", type: "fin", kind: "fix", wrong: "I have finish the supplier audit.", answers: ["I have finished the supplier audit.", "I've finished the supplier audit."], why: "have + past participle: finished." },
+    { id: "fin5", type: "fin", kind: "mc", q: "Your manager asks: \"Is the plan ready?\" You answer:", options: ["Yes, I've finished it.", "Yes, I've finished it yesterday.", "Yes, I finish it."], answer: 0, why: "No time: I've finished it. With yesterday: I finished it yesterday." },
+    { id: "fin6", type: "fin", kind: "mc", q: "\"So far this week, ___ two reports.\"", options: ["I've finished", "I finished", "I finish"], answer: 0, why: "So far this week = time not finished: present perfect." },
+
+    { id: "cap1", type: "cap", kind: "fix", wrong: "The review is on friday.", answers: ["The review is on Friday."], why: "Days always take a capital letter: Friday." },
+    { id: "cap2", type: "cap", kind: "mc", q: "Which sentence is correct?", options: ["See you on monday.", "See you on Monday.", "See you On monday."], answer: 1, why: "Days always take a capital letter: Monday." },
+    { id: "cap3", type: "cap", kind: "fix", wrong: "We test the cells every tuesday and thursday.", answers: ["We test the cells every Tuesday and Thursday."], why: "Capital letter on every day: Tuesday, Thursday." },
+    { id: "cap4", type: "cap", kind: "fix", wrong: "The deadline is wednesday.", answers: ["The deadline is Wednesday."], why: "Days always take a capital letter: Wednesday." },
+    { id: "cap5", type: "cap", kind: "gap", strict: true, text: "The day after Thursday: \"The samples arrive on ___.\" (write the day)", answers: [["Friday"]], why: "Days always take a capital letter: Friday." },
+    { id: "cap6", type: "cap", kind: "fix", wrong: "Can we meet on monday morning?", answers: ["Can we meet on Monday morning?"], why: "Days always take a capital letter: Monday." },
+
+    { id: "qm1", type: "qm", kind: "fix", wrong: "Can you confirm the delivery date.", answers: ["Can you confirm the delivery date?"], why: "It is a question: question mark at the end." },
+    { id: "qm2", type: "qm", kind: "mc", q: "Which is a correct question?", options: ["When does the pilot line start.", "When does the pilot line start?", "When the pilot line starts?"], answer: 1, why: "Question word + does + subject + verb, and a question mark." },
+    { id: "qm3", type: "qm", kind: "fix", wrong: "Have you finished the test plan.", answers: ["Have you finished the test plan?"], why: "It is a question: question mark at the end." },
+    { id: "qm4", type: "qm", kind: "fix", wrong: "Who is the owner of this risk.", answers: ["Who is the owner of this risk?"], why: "It is a question: question mark at the end." },
+    { id: "qm5", type: "qm", kind: "fix", wrong: "Could we move the meeting to Friday.", answers: ["Could we move the meeting to Friday?"], why: "It is a question: question mark at the end." },
+    { id: "qm6", type: "qm", kind: "mc", q: "Which sentence needs a question mark at the end?", options: ["Please send me the budget", "Is the budget approved", "The budget is approved"], answer: 1, why: "\"Is the budget approved\" is a question: Is the budget approved?" }
+  ],
+
+  days: [
+    { id: 1, level: "B1", title: "Meetings: give your opinion politely",
+      situation: "A project meeting. Two options are on the table. You give your opinion and you stay polite.",
+      situationFr: "Réunion projet. Deux options sont sur la table. Vous donnez votre avis en restant courtois.",
+      phrases: [
+        { en: "In my opinion, we should test both options.", fr: "À mon avis, nous devrions tester les deux options." },
+        { en: "That is a good point, but the cost is too high.", fr: "C'est une bonne remarque, mais le coût est trop élevé." },
+        { en: "I'm torn between supplier A and supplier B.", fr: "J'hésite entre le fournisseur A et le fournisseur B." },
+        { en: "Could you explain your reasons?", fr: "Pourriez-vous expliquer vos raisons ?" },
+        { en: "Let me think about it and come back to you on Friday.", fr: "Laissez-moi y réfléchir, je reviens vers vous vendredi." },
+        { en: "I will organise a meeting with the team.", fr: "Je vais organiser une réunion avec l'équipe." }
+      ],
+      listening: { rec: "R1", parts: [
+        { range: ["0:19", "0:40"], src: "cahier", kind: "mc", q: "Why was Tom going to choose the big company?", options: ["It is more secure and follows the rules for employees", "It pays a much higher salary", "It is closer to his home", "His friend already works there"], answer: 0, why: "“bigger financial base, more secure … they’ve got to follow the laws … pensions and insurance”." },
+        { range: ["0:10", "0:19"], src: "cahier", kind: "gap", text: "I'm ___ ___ a big company and a small company.", answers: ["torn", "between"], why: "torn between A and B = you cannot choose.", script: "I'm torn between a big company and a small company." }
+      ] },
+      shadowing: [
+        { range: ["0:10", "0:19"], src: "cahier", text: "I'm torn between a big company and a small company. Really? Personally, I would I would choose the small company. What What What are you thinking?" },
+        { range: ["0:19", "0:30"], src: "cahier", text: "Well, see, I was going to go for the big company because if it's bigger, it's got a bigger financial base, it's more secure." },
+        { range: ["1:39", "1:48"], src: "cahier", text: "Family thing? That doesn't really seem very fair. Well, that is a good point, but" }
+      ],
+      dictation: ["That is a good point, but I disagree.", "Can we organise a meeting with the team on Friday?", "I've finished the first part of the plan."],
+      synonyms: [["opinion", "point of view"], ["advantage", "benefit"], ["disadvantage", "drawback"], ["choose", "select"], ["think about", "consider"]],
+      drill: ["just1", "order1", "set1", "fin1", "cap1", "qm1"],
+      speaking: { seconds: 45,
+        task: "You are in a meeting about your battery project. Supplier A is cheaper. Supplier B is more reliable. Give your opinion, accept one point of the other side, and say your next step.",
+        taskFr: "Vous êtes en réunion sur votre projet batteries. Le fournisseur A est moins cher, le fournisseur B est plus fiable. Donnez votre avis, acceptez un argument de l'autre partie, puis annoncez la prochaine étape.",
+        check: ["I said: That is a good point, but…", "I gave one reason with \"because\"", "I said the next step with a day", "I spoke for 45 seconds without a long stop"],
+        model: "In my opinion, we should choose supplier B. Supplier A is cheaper, and that is a good point, but supplier B is more reliable. A delay would cost us more. I will organise a meeting with the team on Friday to decide." } },
+
+    { id: 2, level: "B1", title: "Forecasts: what will happen on your programme",
+      situation: "Your manager asks what you expect for the next months. You give forecasts with the right strength.",
+      situationFr: "Votre responsable vous demande vos prévisions pour les prochains mois. Vous dosez votre degré de certitude.",
+      phrases: [
+        { en: "The pilot line will probably start in March.", fr: "La ligne pilote démarrera probablement en mars." },
+        { en: "We will definitely meet the first milestone.", fr: "Nous atteindrons sans aucun doute le premier jalon." },
+        { en: "The delivery might be late.", fr: "La livraison pourrait être en retard." },
+        { en: "I don't think the cost will go down this year.", fr: "Je ne pense pas que le coût baissera cette année." },
+        { en: "I hope the tests go well.", fr: "J'espère que les essais se passeront bien." },
+        { en: "What do you expect for next quarter?", fr: "Qu'attendez-vous pour le prochain trimestre ?" }
+      ],
+      listening: { rec: "R3", parts: [
+        { range: ["0:41", "1:13"], src: "cahier", kind: "mc", q: "Why does the second speaker think people will stop using cars?", options: ["Public transport will get better and faster, and cars will cost more", "Cars will be banned", "There will be no roads", "People will walk more"], answer: 0, why: "“as public transport systems get better and faster … people will stop using their cars”." },
+        { range: ["1:36", "1:46"], src: "cahier", kind: "gap", text: "In a hundred years, I ___ ___ anybody will drive.", answers: ["don't", "think"], why: "Negative opinion: I don't think + will.", script: "In a hundred years, I don't think anybody will drive." }
+      ] },
+      shadowing: [
+        { range: ["0:00", "0:12"], src: "cahier", text: "I hope not. I hope if they are driving cars, they're run on hydrogen or perhaps something else, electricity perhaps, but I really hope we don't use gasoline anymore." },
+        { range: ["0:41", "0:53"], src: "cahier", text: "Uh, no, I don't think so. Um, I would, I suppose it's, it's projecting what I want people to do, but I'm a big believer in public transport." },
+        { range: ["1:25", "1:36"], src: "cahier", text: "Hopefully we won't be using oil anymore. Hopefully we'll be using a much cleaner energy like maybe electricity or even solar powered cars would be really cool." }
+      ],
+      dictation: ["The tests will probably finish on Thursday.", "I don't think the supplier will be late.", "Will the pilot line start in March?"],
+      synonyms: [["forecast", "prediction"], ["probably", "most likely"], ["start", "begin"], ["late", "delayed"], ["expect", "anticipate"]],
+      drill: ["just2", "order2", "set2", "fin2", "cap2", "qm2"],
+      speaking: { seconds: 45,
+        task: "Give three forecasts for a battery programme in the next 12 months: one with \"will definitely\", one with \"will probably\", one with \"might\". Add one opinion with \"I don't think … will\".",
+        taskFr: "Donnez trois prévisions pour un programme batteries sur les 12 prochains mois : une avec « will definitely », une avec « will probably », une avec « might ». Ajoutez un avis avec « I don't think … will ».",
+        check: ["The adverb came after \"will\": will definitely, will probably", "I used \"might\" for the weakest forecast", "I said: I don't think … will", "I spoke for 45 seconds without a long stop"],
+        model: "Charging will definitely get faster. The pilot line will probably start in March. One supplier might be late. I don't think the cost will go down this year." } },
+
+    { id: 3, level: "B1+", title: "Budget, dates and numbers",
+      situation: "You report money and dates to your management. The numbers must be clear the first time.",
+      situationFr: "Vous présentez des montants et des dates à votre direction. Les chiffres doivent être clairs du premier coup.",
+      phrases: [
+        { en: "The budget for this phase is three point five million euros.", fr: "Le budget de cette phase est de 3,5 millions d'euros." },
+        { en: "We have spent half of the budget so far.", fr: "Nous avons dépensé la moitié du budget jusqu'ici." },
+        { en: "The cells must arrive by Friday.", fr: "Les cellules doivent arriver vendredi au plus tard." },
+        { en: "Demand could increase by as much as ten times.", fr: "La demande pourrait augmenter jusqu'à dix fois." },
+        { en: "The supplier announced it would deliver in January.", fr: "Le fournisseur a annoncé qu'il livrerait en janvier." },
+        { en: "How much will the new test bench cost?", fr: "Combien coûtera le nouveau banc d'essai ?" }
+      ],
+      listening: { rec: "R2", parts: [
+        { range: ["0:12", "0:30"], src: "cahier", kind: "mc", q: "How much money will the DOE provide, and to whom?", options: ["$3.5 billion to companies that make batteries and their minerals", "$6 billion to car buyers", "$3.5 million to universities", "$35 billion to power plants"], answer: 0, why: "“$3.5 billion to companies that produce batteries and the important minerals”." },
+        { range: ["0:55", "1:17"], src: "cahier", kind: "gap", text: "The agency estimates that ___ 2030, demand for lithium batteries will increase by as ___ as 10 times.", answers: ["by", "much"], why: "by 2030 = deadline. as much as = up to.", script: "The agency estimates that by 2030, demand for lithium batteries will increase by as much as 10 times." }
+      ] },
+      shadowing: [
+        { range: ["0:12", "0:21"], src: "cahier", text: "The DOE recently announced it would provide $3.5 billion to companies that produce batteries" },
+        { range: ["0:55", "1:05"], src: "cahier", text: "The DOE wants to strengthen the supply. The agency estimates that by 2030, demand for lithium batteries" },
+        { range: ["1:17", "1:26"], src: "script", text: "to zero by 2050. It also wants electric automobiles to represent half of all new car sales" }
+      ],
+      dictation: ["We have spent half of the budget so far.", "The samples must arrive by Friday.", "How much does the new line cost?"],
+      synonyms: [["about", "approximately"], ["goal", "target"], ["cost", "expense"], ["increase", "rise"], ["provide", "supply"]],
+      drill: ["just3", "order3", "set3", "fin3", "cap3", "qm3"],
+      speaking: { seconds: 45,
+        task: "Report one number from a battery project: a cost, a date or a quantity. Four sentences. Say each number aloud twice.",
+        taskFr: "Présentez un chiffre d'un projet batteries : un coût, une date ou une quantité. Quatre phrases. Dites chaque nombre deux fois à voix haute.",
+        check: ["My numbers were clear: three point five million", "I used \"by\" + a date or a day", "I used \"so far\" with have + past participle", "I spoke for 45 seconds without a long stop"],
+        model: "The budget for this phase is three point five million euros. We have spent half of it so far. The supplier announced it would deliver the cells in January. The pilot line must be ready by March." } },
+
+    { id: 4, level: "B1+", title: "Your battery programme: explain the technology",
+      situation: "A stakeholder is not technical. You explain the difference between two battery technologies in simple words.",
+      situationFr: "Un interlocuteur n'est pas technique. Vous expliquez simplement la différence entre deux technologies de batteries.",
+      phrases: [
+        { en: "Solid-state cells use a solid electrolyte that does not leak.", fr: "Les cellules tout-solide utilisent un électrolyte solide qui ne fuit pas." },
+        { en: "The main difference is the charging time.", fr: "La principale différence est le temps de charge." },
+        { en: "This technology can hold more energy.", fr: "Cette technologie peut stocker plus d'énergie." },
+        { en: "We are ready to move from research to production.", fr: "Nous sommes prêts à passer de la recherche à la production." },
+        { en: "The team has solved a durability problem.", fr: "L'équipe a résolu un problème de durabilité." },
+        { en: "Which cell type do you recommend?", fr: "Quel type de cellule recommandez-vous ?" }
+      ],
+      listening: { rec: "R4", parts: [
+        { range: ["0:19", "0:39"], src: "cahier", kind: "mc", q: "What did Toyota announce?", options: ["A technological breakthrough on solid-state batteries (durability)", "A new electric car", "A factory in the US", "A partnership with Tesla"], answer: 0, why: "“overcome an issue with the durability of solid-state batteries”." },
+        { range: ["0:55", "1:15"], src: "cahier", kind: "gap", text: "Solid-state batteries use thin ___ of solid electrolytes that ___ lithium ions between electrodes.", answers: ["layers", "carry"], why: "A relative clause with \"that\" adds information about a thing.", script: "Solid-state batteries use thin layers of solid electrolytes that carry lithium ions between electrodes." }
+      ] },
+      shadowing: [
+        { range: ["0:19", "0:29"], src: "script", text: "This week, Toyota announced that it had reached a technological breakthrough in the development of solid-state" },
+        { range: ["1:24", "1:36"], src: "cahier", text: "like pacemakers and smartwatches. But mass market production of the batteries for EVs has developed more slowly." },
+        { range: ["2:10", "2:20"], src: "cahier", text: "Solid-state batteries also promise to reduce charging time. Toyota said it expects its solid-state battery" }
+      ],
+      dictation: ["The main difference is the charging time.", "The team has solved a durability problem.", "Which cell type do you recommend?"],
+      synonyms: [["breakthrough", "major advance"], ["issue", "problem"], ["hold (energy)", "store"], ["costly", "expensive"], ["overcome", "solve"]],
+      drill: ["just4", "order4", "set4", "fin4", "cap4", "qm4"],
+      speaking: { seconds: 60,
+        task: "Explain the difference between two battery technologies to a non-technical stakeholder. Four or five sentences. Use \"that\" or \"which\" twice.",
+        taskFr: "Expliquez la différence entre deux technologies de batteries à un interlocuteur non technique. Quatre ou cinq phrases. Utilisez « that » ou « which » deux fois.",
+        check: ["I used \"that\" or \"which\" twice", "I named one clear difference", "I used simple words for a non-technical person", "I spoke for 60 seconds without a long stop"],
+        model: "Solid-state cells use a solid electrolyte that does not leak. Lithium-ion cells, which are used in most cars today, use a liquid electrolyte. Solid-state cells can hold more energy and charge faster. The main problem is the cost." } },
+
+    { id: 5, level: "B1+", title: "Milestones and deadlines (fast speech)",
+      situation: "You manage the dates of the programme. Today the recording is short and fast: real speed.",
+      situationFr: "Vous gérez les dates du programme. Aujourd'hui l'enregistrement est court et rapide : vitesse réelle.",
+      phrases: [
+        { en: "We need to set a deadline for the test report.", fr: "Nous devons fixer une échéance pour le rapport d'essai." },
+        { en: "I make sure the owner confirms the date by Friday.", fr: "Je m'assure que le responsable confirme la date vendredi au plus tard." },
+        { en: "We review progress every Monday so that we can react early.", fr: "Nous faisons le point chaque lundi afin de pouvoir réagir tôt." },
+        { en: "The next milestone is the design review.", fr: "Le prochain jalon est la revue de conception." },
+        { en: "We cannot miss this deadline.", fr: "Nous ne pouvons pas manquer cette échéance." },
+        { en: "Can we extend the deadline by one week?", fr: "Pouvons-nous repousser l'échéance d'une semaine ?" }
+      ],
+      listening: { rec: "R5", parts: [
+        { range: ["0:21", "0:30"], src: "cahier", kind: "mc", q: "Who sets the deadlines for her first job?", options: ["She does", "Her husband", "The school", "A publisher"], answer: 0, why: "“I set my own deadlines”." },
+        { range: ["0:45", "0:55"], src: "cahier", kind: "gap", text: "I do have to ___ ___ I make deadlines for the printer, for advertising and for things like that.", answers: ["make", "sure"], why: "make sure (that) + clause.", script: "I do have to make sure I make deadlines for the printer, for advertising and for things like that." }
+      ] },
+      shadowing: [
+        { range: ["0:10", "0:21"], src: "cahier", text: "For me, I am I have two jobs. So my first job is that I'm a stay-at-home mom who homeschools. And the second job that I have, I am a self-published author." },
+        { range: ["0:45", "0:55"], src: "cahier", text: "But I do have to make sure I make deadlines for the printer, um for advertising and for things like that to make sure that I have everything flowing well with the book." },
+        { range: ["1:11", "1:20"], src: "cahier", text: "But I do like the stay-at-home mom side of things to where I can be a little bit lax on my deadlines. So I have the best of both worlds." }
+      ],
+      dictation: ["We set a deadline for the test report.", "The design review is on Wednesday.", "Can we extend the deadline by one week?"],
+      synonyms: [["deadline", "due date"], ["milestone", "key stage"], ["make sure", "ensure"], ["on time", "on schedule"], ["extend", "push back"]],
+      drill: ["just5", "order5", "set5", "fin5", "cap5", "qm5"],
+      speaking: { seconds: 60,
+        task: "Answer the speaker's question: \"Does your job have deadlines that you have to follow?\" Talk about the deadlines on a battery programme. Use: set a deadline, make sure, by + day, so that.",
+        taskFr: "Répondez à la question de la locutrice : « Does your job have deadlines that you have to follow? » Parlez des échéances d'un programme batteries. Utilisez : set a deadline, make sure, by + jour, so that.",
+        check: ["I said \"set a deadline\" without \"up\"", "I used \"make sure\" + a full clause", "I used \"by\" + a day", "I spoke for 60 seconds without a long stop"],
+        model: "Yes, we have several. Every milestone has a date, and I make sure the owner confirms it by Friday. We review progress every Monday so that we can react early. If a deadline is at risk, I tell the client no later than the day before." } },
+
+    { id: 6, level: "B2-", title: "Suppliers and supply risk",
+      situation: "Your programme depends on suppliers. You explain a supply risk and what you propose.",
+      situationFr: "Votre programme dépend de fournisseurs. Vous expliquez un risque d'approvisionnement et ce que vous proposez.",
+      phrases: [
+        { en: "We depend on one supplier for the cells.", fr: "Nous dépendons d'un seul fournisseur pour les cellules." },
+        { en: "We need to diversify where our materials are sourced.", fr: "Nous devons diversifier l'origine de nos matériaux." },
+        { en: "There is a risk of shortage next quarter.", fr: "Il y a un risque de pénurie le trimestre prochain." },
+        { en: "The supplier has committed to covering half of the cost.", fr: "Le fournisseur s'est engagé à couvrir la moitié du coût." },
+        { en: "Supply may not keep up with demand.", fr: "L'offre risque de ne pas suivre la demande." },
+        { en: "When can you confirm the delivery date?", fr: "Quand pouvez-vous confirmer la date de livraison ?" }
+      ],
+      listening: { rec: "R2", parts: [
+        { range: ["1:50", "2:38"], src: "cahier", kind: "mc", q: "What is Jodie Lutkenhaus worried about?", options: ["A battery shortage like the semiconductor shortage", "Prices of electric cars", "Too many battery factories", "The safety of lithium"], answer: 0, why: "“we may not catch up and end up in the same situation … semiconductor industry”." },
+        { range: ["3:26", "3:36"], src: "cahier", kind: "gap", text: "It estimates the cost of building the facility and ___ to covering ___ of the cost.", answers: ["commits", "half"], why: "commit to + -ing: commits to covering.", script: "It estimates the cost of building the facility and commits to covering half of the cost." }
+      ] },
+      shadowing: [
+        { range: ["1:50", "1:59"], src: "script", text: "said she is closely watching US battery production and manufacturing. I'm worried that we may not catch up" },
+        { range: ["3:36", "3:45"], src: "cahier", text: "If the company is selected for the program, the government payment would cover the other half. Albemarle" },
+        { range: ["5:06", "5:17"], src: "cahier", text: "Take 16 years to begin commercial production. But with the price of lithium rising, Mohrenhout said, different battery types" }
+      ],
+      dictation: ["We depend on one supplier for the cells.", "There is a risk of shortage next quarter.", "When can you confirm the delivery date?"],
+      synonyms: [["shortage", "lack"], ["supplier", "vendor"], ["worried", "concerned"], ["facility", "plant"], ["avoid", "prevent"]],
+      drill: ["just6", "order6", "set6", "fin6", "cap6", "qm6"],
+      speaking: { seconds: 60,
+        task: "Describe one supply risk on a battery programme to your steering committee: what the risk is, why it matters, what you propose.",
+        taskFr: "Décrivez un risque d'approvisionnement d'un programme batteries à votre comité de pilotage : le risque, pourquoi il compte, ce que vous proposez.",
+        check: ["I named the risk in one clear sentence", "I said why it matters with \"if\"", "I proposed one action", "I said \"set a deadline\" without \"up\""],
+        model: "We depend on one supplier for the cells. If this supplier is late, the pilot line will stop. There is a risk of shortage next quarter. I propose that we qualify a second supplier. I have set a deadline: we decide by Friday." } },
+
+    { id: 7, level: "B2-", title: "Status update: delays and approvals",
+      situation: "Weekly status meeting. You say what is done, what is late and what comes next.",
+      situationFr: "Point d'avancement hebdomadaire. Vous dites ce qui est fait, ce qui est en retard et la suite.",
+      phrases: [
+        { en: "The project is on track.", fr: "Le projet est dans les temps." },
+        { en: "We are two weeks behind schedule.", fr: "Nous avons deux semaines de retard sur le planning." },
+        { en: "The line is scheduled to go online in June.", fr: "La mise en service de la ligne est prévue en juin." },
+        { en: "We are still waiting for approval from the client.", fr: "Nous attendons toujours la validation du client." },
+        { en: "Since Monday, one test has been added to the plan.", fr: "Depuis lundi, un essai a été ajouté au plan." },
+        { en: "What is blocking the approval?", fr: "Qu'est-ce qui bloque la validation ?" }
+      ],
+      listening: { rec: "R7", parts: [
+        { range: ["1:47", "2:20"], src: "cahier", kind: "mc", q: "What does Malcolm Woolf complain about?", options: ["Official approval involves too many agencies", "The price of water", "The size of reservoirs", "The lack of engineers"], answer: 0, why: "“official approval involves too many agencies. The process is crazy.”" },
+        { range: ["1:11", "1:23"], src: "cahier", kind: "gap", text: "Just one small operation ___ ___ added since 1995.", answers: ["has", "been"], why: "since 1995 = time not finished: present perfect passive, has been added.", script: "Just one small operation has been added since 1995." }
+      ] },
+      shadowing: [
+        { range: ["0:47", "1:00"], src: "cahier", text: "But most systems were built many years later to hold electricity from nuclear plants. Supporters call these systems the world's largest batteries" },
+        { range: ["3:26", "3:35"], src: "cahier", text: "On opposite sides of a hill. The facility could power nearly 500,000 homes for up to 12 hours." },
+        { range: ["3:35", "3:47"], src: "cahier", text: "According to Rye Development, which is leading the project. It is seeking FERC approval and is scheduled to go online in 2028." }
+      ],
+      dictation: ["We are two weeks behind schedule.", "I've just spoken to the client.", "Is the project still on track?"],
+      synonyms: [["delay", "hold-up"], ["approval", "sign-off"], ["behind schedule", "late"], ["status update", "progress report"], ["blocked", "stuck"]],
+      drill: ["just1", "order4", "set4", "fin2", "cap3", "qm5"],
+      speaking: { seconds: 60,
+        task: "Give a status update on a battery programme: what is done, what is late, what is next.",
+        taskFr: "Faites un point d'avancement sur un programme batteries : ce qui est fait, ce qui est en retard, la suite.",
+        check: ["I said \"I've finished\" with no time", "I used the past simple with a finished time", "I said \"organise a meeting with the team\" in this order", "I spoke for 60 seconds without a long stop"],
+        model: "Here is the status. I've finished the supplier audit. We tested the first cells last Tuesday. We are two weeks behind schedule because we are still waiting for approval from the client. The pilot line is scheduled to start in June. I will organise a meeting with the team on Monday." } },
+
+    { id: 8, level: "B2-", title: "Risk: give a balanced view",
+      situation: "Someone asks a yes or no question about a risk. A programme manager gives a balanced answer.",
+      situationFr: "On vous pose une question fermée sur un risque. Un responsable de programme donne une réponse nuancée.",
+      phrases: [
+        { en: "It depends on the test results.", fr: "Cela dépend des résultats d'essai." },
+        { en: "While this option saves time, it increases the risk.", fr: "Bien que cette option fasse gagner du temps, elle augmente le risque." },
+        { en: "It has its advantages and disadvantages.", fr: "Cela a ses avantages et ses inconvénients." },
+        { en: "The data should be reviewed before we decide.", fr: "Les données doivent être vérifiées avant de décider." },
+        { en: "The risk is high, especially if the supplier is late.", fr: "Le risque est élevé, surtout si le fournisseur est en retard." },
+        { en: "How likely is this risk?", fr: "Quelle est la probabilité de ce risque ?" }
+      ],
+      listening: { rec: "R6", parts: [
+        { range: ["0:00", "0:32"], src: "cahier", kind: "mc", q: "What is her first answer to the question?", options: ["It does both: it depends on the person", "It is only good", "It is only bad", "She has no opinion"], answer: 0, why: "“I think it’s doing both. It depends on the person.”" },
+        { range: ["1:56", "2:17"], src: "cahier", kind: "gap", text: "…___ it is nice to be able to exchange messages easily, I also think that that doesn't take the ___ of actually talking to a human face to face.", answers: ["while", "place"], why: "While + positive point, + negative point. take the place of = replace.", script: "…while it is nice to be able to exchange messages easily, I also think that that doesn't take the place of actually talking to a human face to face." }
+      ] },
+      shadowing: [
+        { range: ["2:06", "2:17"], src: "cahier", text: "I also, you know, think that that is not like that doesn't take the place of actually talking to a human face to face. I think our society still" },
+        { range: ["3:02", "3:13"], src: "cahier", text: "their own screen time and and what they're doing on social media so that you know children can learn what is what is healthy. I think it's all about balance." },
+        { range: ["3:34", "3:46"], src: "cahier", text: "Last question for you. What do you think is the most important and beneficial technological advance, sorry, beneficial technological advancement that we've seen?" }
+      ],
+      dictation: ["It depends on the test results.", "The data should be reviewed before we decide.", "How likely is this risk?"],
+      synonyms: [["likely", "probable"], ["impact", "effect"], ["limit", "restrict"], ["mitigate", "reduce"], ["assess", "evaluate"]],
+      drill: ["just4", "order1", "set1", "fin5", "cap6", "qm2"],
+      speaking: { seconds: 60,
+        task: "A stakeholder asks: \"Is it a good idea to start production before all the tests are finished?\" Give a balanced answer. Use: It depends on, While…, especially if, should be + past participle.",
+        taskFr: "Un interlocuteur demande : « Is it a good idea to start production before all the tests are finished? » Donnez une réponse nuancée. Utilisez : It depends on, While…, especially if, should be + participe passé.",
+        check: ["I started with \"It depends on\"", "I used \"While\" with no \"but\" in the same sentence", "I used \"should be\" + past participle", "I spoke for 60 seconds without a long stop"],
+        model: "It depends on the test results. While an early start saves time, it increases the risk, especially if a test fails later. It has its advantages and disadvantages. In my opinion, the safety data should be reviewed before we decide." } },
+
+    { id: 9, level: "B2", title: "Stakeholders: concerns and trade-offs",
+      situation: "A stakeholder is worried. You show that you understand, you name the trade-off and you propose a next step.",
+      situationFr: "Une partie prenante est inquiète. Vous montrez que vous comprenez, vous nommez le compromis et vous proposez une suite.",
+      phrases: [
+        { en: "I understand your concern.", fr: "Je comprends votre préoccupation." },
+        { en: "What are we willing to accept to meet the date?", fr: "Que sommes-nous prêts à accepter pour tenir la date ?" },
+        { en: "That's the key question for the steering committee.", fr: "C'est la question clé pour le comité de pilotage." },
+        { en: "This is a vital part of our plan.", fr: "C'est un élément essentiel de notre plan." },
+        { en: "Let me summarise the three options.", fr: "Permettez-moi de résumer les trois options." },
+        { en: "Could you share your priorities with the team?", fr: "Pourriez-vous partager vos priorités avec l'équipe ?" }
+      ],
+      listening: { rec: "R7", parts: [
+        { range: ["4:41", "5:07"], src: "cahier", kind: "mc", q: "How long do lithium-ion batteries usually last compared with pumped storage?", options: ["Up to 4 hours, against 8 to 16 hours", "Up to 40 hours, against 4 hours", "The same", "1 hour against 2 hours"], answer: 0, why: "“pumped storage plants, which can generate power for 8 to 16 hours. Lithium-ion batteries usually last up to 4 hours”." },
+        { range: ["5:07", "5:16"], src: "cahier", kind: "gap", text: "That's the ___ ___ question, said Paul Denholm, an expert with the National Renewable Energy Laboratory.", answers: ["billion", "dollar"], why: "the billion dollar question = the most important question, with no answer yet.", script: "That's the billion dollar question, said Paul Denholm, an expert with the National Renewable Energy Laboratory." }
+      ] },
+      shadowing: [
+        { range: ["3:58", "4:09"], src: "cahier", text: "So the project would cross onto a sacred area. What are we willing to sacrifice to get this technology online? said Bridget Moran." },
+        { range: ["5:07", "5:16"], src: "cahier", text: "That's the billion dollar question, said Paul Denholm, an expert with the National Renewable Energy Laboratory." },
+        { range: ["5:36", "5:47"], src: "cahier", text: "Vice president of markets for the Hydropower Association. You can't decarbonize the system without it. I'm John Russell." }
+      ],
+      dictation: ["I understand your concern.", "Let me summarise the three options.", "Could you share your priorities with the team?"],
+      synonyms: [["stakeholder", "interested party"], ["concern", "worry"], ["vital", "essential"], ["summarise", "sum up"], ["trade-off", "compromise"]],
+      drill: ["just6", "order3", "set5", "fin3", "cap1", "qm4"],
+      speaking: { seconds: 60,
+        task: "A stakeholder is worried about the cost of a second supplier. Answer: show that you understand, give the trade-off, propose a next step with a day.",
+        taskFr: "Une partie prenante s'inquiète du coût d'un second fournisseur. Répondez : montrez que vous comprenez, exposez le compromis, proposez une suite avec un jour précis.",
+        check: ["I started with \"I understand your concern\"", "I said: That is a good point, but…", "I said \"organise a meeting with the team\" in this order", "I spoke for 60 seconds without a long stop"],
+        model: "I understand your concern. A second supplier costs more, and that is a good point, but it protects the programme against a shortage. What are we willing to accept to meet the date? Let me summarise the options in writing. I will organise a meeting with the team on Thursday." } },
+
+    { id: 10, level: "B2", title: "Production ramp-up: what is still difficult",
+      situation: "Management wants mass production now. You explain what is not ready and what you need.",
+      situationFr: "La direction veut la production en série tout de suite. Vous expliquez ce qui n'est pas prêt et ce dont vous avez besoin.",
+      phrases: [
+        { en: "We have been unable so far to produce the cells in large amounts.", fr: "Nous n'avons pas pu jusqu'ici produire les cellules en grande quantité." },
+        { en: "It is hard to keep the quality stable at high volume.", fr: "Il est difficile de garder une qualité stable à gros volume." },
+        { en: "We are working towards mass production by 2028.", fr: "Nous visons la production en série d'ici 2028." },
+        { en: "The new cells are much more costly to make.", fr: "Les nouvelles cellules coûtent beaucoup plus cher à fabriquer." },
+        { en: "The yield has improved since January.", fr: "Le rendement s'est amélioré depuis janvier." },
+        { en: "What is the main bottleneck on the line?", fr: "Quel est le principal goulot d'étranglement sur la ligne ?" }
+      ],
+      listening: { rec: "R4", parts: [
+        { range: ["2:35", "3:06"], src: "cahier", kind: "mc", q: "Why are solid-state batteries not yet in mass production?", options: ["It is hard to design a stable solid electrolyte, and they do not last long and cost much more", "Nobody wants them", "They are not safe", "Governments forbid them"], answer: 0, why: "“hard to design a solid electrolyte that is stable… do not last long and are much more costly”." },
+        { range: ["2:46", "2:56"], src: "cahier", kind: "gap", text: "But they have been ___ so far to produce them in large ___.", answers: ["unable", "amounts"], why: "have been unable to + verb, so far: present perfect.", script: "But they have been unable so far to produce them in large amounts." }
+      ] },
+      shadowing: [
+        { range: ["2:46", "2:56"], src: "cahier", text: "But they have been unable so far to produce them in large amounts. It is hard to design a solid electrolyte" },
+        { range: ["2:56", "3:06"], src: "script", text: "that is stable and still carries lithium ions between electrodes. Solid state batteries do not last long." },
+        { range: ["3:30", "3:40"], src: "script", text: "It says it is developing solid-state batteries and is working toward mass production by 2028." }
+      ],
+      dictation: ["The yield has improved since January.", "We tested the new cells last Tuesday.", "What is the main bottleneck on the line?"],
+      synonyms: [["mass production", "large-scale production"], ["bottleneck", "blocking point"], ["stable", "steady"], ["ramp up", "scale up"], ["launch", "introduce"]],
+      drill: ["just2", "order6", "set3", "fin6", "cap4", "qm1"],
+      speaking: { seconds: 60,
+        task: "Explain to your management why mass production is not ready yet, and what you need. Use: have been unable to, so far, since, by + date.",
+        taskFr: "Expliquez à votre direction pourquoi la production en série n'est pas encore prête, et ce dont vous avez besoin. Utilisez : have been unable to, so far, since, by + date.",
+        check: ["I used \"so far\" or \"since\" with have + past participle", "I used the past simple with a finished time", "I said one clear need", "I spoke for 60 seconds without a long stop"],
+        model: "So far we have been unable to produce the cells in large amounts. The quality is not stable at high volume. The yield has improved since January, but the cells are still much more costly to make. We are working towards mass production by 2028. I need two more engineers on the line." } },
+
+    { id: 11, level: "B2", title: "Steering committee: disagree and decide",
+      situation: "A director wants to cut the test phase. You disagree politely and you bring the room to a decision date.",
+      situationFr: "Un directeur veut raccourcir la phase d'essais. Vous exprimez votre désaccord avec tact et vous amenez la salle vers une date de décision.",
+      phrases: [
+        { en: "You've got a good point about the cost, but that can also work against us.", fr: "Vous avez raison sur le coût, mais cela peut aussi jouer contre nous." },
+        { en: "Although the plan is ambitious, it is realistic.", fr: "Bien que le plan soit ambitieux, il est réaliste." },
+        { en: "Supplier A is not as reliable as supplier B.", fr: "Le fournisseur A n'est pas aussi fiable que le fournisseur B." },
+        { en: "By and large, the team agrees with the proposal.", fr: "Dans l'ensemble, l'équipe est d'accord avec la proposition." },
+        { en: "I'm going to have to give this more thought.", fr: "Il va falloir que j'y réfléchisse davantage." },
+        { en: "Shall we take the decision on Wednesday?", fr: "Prenons-nous la décision mercredi ?" }
+      ],
+      listening: { rec: "R1", parts: [
+        { range: ["1:15", "1:39"], src: "cahier", kind: "mc", q: "What risk does Tom see in a very close relationship with the boss?", options: ["Someone less good can get the promotion", "The boss may leave the company", "You work too many hours", "You lose your pension"], answer: 0, why: "“they’re going to get the promotion and you’re going to get passed over”." },
+        { range: ["1:15", "1:28"], src: "cahier", kind: "gap", text: "I mean, you've got a good point about the personal relationships, but that can also ___ ___ you, I think.", answers: ["work", "against"], why: "work against you = be bad for you.", script: "I mean, you've got a good point about the personal relationships, but that can also work against you, I think." }
+      ] },
+      shadowing: [
+        { range: ["1:15", "1:28"], src: "cahier", text: "And especially with your boss, I think that's always important and to get the recognition that I think you deserve. I mean, you've got a good point about the personal relationships, but that can also work against you, I think." },
+        { range: ["1:48", "2:02"], src: "cahier", text: "I think also if you look at a small company that most of the people working there are going to share a lot more of your ideals and you're going to have a better time of integrating yourself in there and I think it's going to be fairer by and large because it is smaller." },
+        { range: ["2:02", "2:07"], src: "cahier", text: "I'm going to have to give this more thought." }
+      ],
+      dictation: ["Although the plan is ambitious, it is realistic.", "Supplier A is not as reliable as supplier B.", "Shall we take the decision on Wednesday?"],
+      synonyms: [["by and large", "on the whole"], ["reliable", "dependable"], ["proposal", "suggestion"], ["fold (a company)", "close down"], ["postpone", "put off"]],
+      drill: ["just3", "order2", "set6", "fin1", "cap2", "qm3"],
+      speaking: { seconds: 60,
+        task: "Steering committee. A director wants to cut the test phase by one month. Disagree politely and propose a decision date.",
+        taskFr: "Comité de pilotage. Un directeur veut raccourcir la phase d'essais d'un mois. Exprimez votre désaccord avec tact et proposez une date de décision.",
+        check: ["I accepted one point first: You've got a good point about…", "I used \"Although\" with no \"but\" in the same sentence", "I used \"not as … as\"", "I ended with a question and a day"],
+        model: "You've got a good point about the time, but that can also work against us. Although a shorter test phase saves one month, a failure later would cost much more. The short plan is not as safe as the full plan. By and large, the team agrees with me. Shall we take the decision on Wednesday?" } },
+
+    { id: 12, level: "B2", title: "Programme review: fast, varied voices",
+      situation: "A programme review with several people. Voices change fast. You follow, you check what you heard and you close the meeting.",
+      situationFr: "Une revue de programme à plusieurs. Les voix changent vite. Vous suivez, vous vérifiez ce que vous avez compris et vous clôturez la réunion.",
+      phrases: [
+        { en: "Let's go round the table quickly.", fr: "Faisons un tour de table rapide." },
+        { en: "Sorry, could you say that again more slowly?", fr: "Pardon, pourriez-vous répéter plus lentement ?" },
+        { en: "If I understand correctly, the tests will finish in May.", fr: "Si je comprends bien, les essais se termineront en mai." },
+        { en: "Whether we choose option A or option B, we need a decision today.", fr: "Que nous choisissions l'option A ou l'option B, il nous faut une décision aujourd'hui." },
+        { en: "To sum up, we have three actions.", fr: "Pour résumer, nous avons trois actions." },
+        { en: "Who will take this action?", fr: "Qui prend cette action ?" }
+      ],
+      listening: { rec: "R3", parts: [
+        { range: ["1:36", "2:07"], src: "cahier", kind: "mc", q: "What will we use instead of cars, according to the speaker who says \"I don't think anybody will drive\"?", options: ["Planes, trains or boats", "Bicycles only", "Taxis", "Scooters"], answer: 0, why: "“we’ll either be flying or we’ll be riding on trains or boats”." },
+        { range: ["2:07", "2:14"], src: "cahier", kind: "gap", text: "___ that be electricity or solar power or even vegetable oil, I don't ___.", answers: ["whether", "know"], why: "whether … or … = two or more possibilities.", script: "Whether that be electricity or solar power or even vegetable oil, I don't know." }
+      ] },
+      shadowing: [
+        { range: ["1:13", "1:25"], src: "script", text: "In a hundred years I suppose they won't be using cars that often. Yeah, I think they'll drive cars, but I think the technology will be much more efficient." },
+        { range: ["1:36", "1:46"], src: "cahier", text: "But I think that's far off in the distant future. In a hundred years, I don't think anybody will drive. I think we'll either be flying" },
+        { range: ["2:07", "2:14"], src: "cahier", text: "Whether that be electricity or solar power or even vegetable oil, I don't know." }
+      ],
+      dictation: ["Could you say that again more slowly?", "To sum up, we have three actions.", "I've just finished the action list."],
+      synonyms: [["quickly", "rapidly"], ["task", "action item"], ["clarify", "make clear"], ["agree on", "settle"], ["wrap up (a meeting)", "close"]],
+      drill: ["just5", "order5", "set2", "fin4", "cap5", "qm6"],
+      speaking: { seconds: 60,
+        task: "Close a programme review. Sum up the status, name three actions with an owner and a day, and ask one question.",
+        taskFr: "Clôturez une revue de programme. Résumez l'avancement, citez trois actions avec un responsable et un jour, puis posez une question.",
+        check: ["I gave three actions, each with an owner and a day", "I said \"set a deadline\" without \"up\"", "I ended with a question", "I spoke for 60 seconds without a long stop"],
+        model: "To sum up, the programme is on track but one delivery is late. We have three actions. I will organise a meeting with the supplier on Monday. The quality lead will send the test report by Wednesday. The buyer will set a deadline for the second supplier by Friday. Does everyone agree with these actions?" } }
+  ]
+};
+/* ===================== END OF DATA BLOCK ===================== */
+
+/* ======================================================================
+   PAGE ENGINE · no need to edit below this line
+   ====================================================================== */
+(function () {
+  "use strict";
+
+  const KEY = DATA.settings.storageKey;
+  const N = DATA.days.length;
+  const TYPES = Object.keys(DATA.mistakeTypes);
+  const POOL = {};
+  DATA.mistakePool.forEach(function (i) { POOL[i.id] = i; });
+  const SECTIONS = [
+    { id: "phrases", n: 1, title: "Essential phrases", min: 3 },
+    { id: "listening", n: 2, title: "Listening", min: 5 },
+    { id: "shadowing", n: 3, title: "Shadowing", min: 4 },
+    { id: "dictation", n: 4, title: "Dictation", min: 3 },
+    { id: "synonyms", n: 5, title: "Synonyms", min: 1 },
+    { id: "mistakes", n: 6, title: "My mistakes", min: 2 },
+    { id: "speaking", n: 7, title: "Speaking task", min: 2 }
+  ];
+  const DAYNAMES = /\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g;
+  const CONTRACT = { "i've": "i have", "we've": "we have", "you've": "you have", "they've": "they have", "don't": "do not", "doesn't": "does not", "can't": "cannot", "that's": "that is", "it's": "it is", "let's": "let us", "i'm": "i am", "we're": "we are", "i'll": "i will", "we'll": "we will", "1": "one", "2": "two", "3": "three" };
+
+  const elToday = document.getElementById("today");
+  const elPanels = document.getElementById("panels");
+  const elTop = document.getElementById("top");
+  const elToast = document.getElementById("toast");
+
+  let ITEMS = {};
+  let viewDay = null;
+  let storageOK = true;
+  let saveTimer = null;
+  let timerId = null;
+  let resetArmed = false;
+  const openPanels = {};
+
+  /* ---------- small helpers ---------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function sec(t) { const p = t.split(":").map(Number); return p[0] * 60 + p[1]; }
+  function todayStr(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function niceDate(str) { const p = str.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
+  function tidy(s) { return String(s || "").replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim(); }
+  function norm(s) {
+    return tidy(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim()
+      .split(" ").map(function (w) { return CONTRACT[w] || w; }).join(" ").replace(/\bcan not\b/g, "cannot");
+  }
+  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(n, seed) {
+    const a = []; for (let i = 0; i < n; i++) a.push(i);
+    let s = hash(seed);
+    function rnd() { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  function toast(msg) { elToast.textContent = msg; elToast.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { elToast.classList.remove("show"); }, 6000); }
+  function frBox(inner) { return '<details class="fr"><summary>Aide en français</summary><div lang="fr">' + inner + "</div></details>"; }
+
+  /* ---------- state ---------- */
+  function blankDay() { return { answers: {}, ratings: {}, checks: {}, ticks: {}, done: false, doneDate: null, attempts: 0 }; }
+  function fresh() {
+    return { v: 2, plan: { day: 1, mode: "normal", extra: null, reason: "Day 1: start with the 12-day plan toward B2 and your future project-manager role.", next: null }, days: {}, mistakes: {}, itemErr: {}, history: [], reports: [], settings: { slow: true, lang: DATA.settings.ttsLang, speed: 1, loop: false } };
+  }
+  function load() { try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && o.v === 2 && o.plan) return o; } } catch (e) { storageOK = false; } return null; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; } catch (e) { storageOK = false; } }
+  function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
+  let S = load() || fresh();
+  function dayState(d) { if (!S.days[d]) S.days[d] = blankDay(); return S.days[d]; }
+  function mstat(t) { if (!S.mistakes[t]) S.mistakes[t] = { ok: 0, err: 0, run: 0 }; return S.mistakes[t]; }
+  function logMistake(type, ok, itemId) {
+    const m = mstat(type);
+    if (ok) { m.ok++; m.run++; } else { m.err++; m.run = 0; if (itemId) S.itemErr[itemId] = (S.itemErr[itemId] || 0) + 1; }
+  }
+  function currentDay() { return viewDay || S.plan.day; }
+  function daysDone() { let n = 0; for (let d = 1; d <= N; d++) if (S.days[d] && (S.days[d].done || S.days[d].attempts > 0)) n++; return n; }
+  function fixedCount() { return TYPES.filter(function (t) { return mstat(t).run >= 5; }).length; }
+  function streak() {
+    const dates = {}; S.history.forEach(function (h) { dates[h.date] = true; });
+    const cur = new Date();
+    if (!dates[todayStr(cur)]) { cur.setDate(cur.getDate() - 1); if (!dates[todayStr(cur)]) return 0; }
+    let n = 0; while (dates[todayStr(cur)]) { n++; cur.setDate(cur.getDate() - 1); }
+    return n;
+  }
+
+  /* ---------- plan: which day comes next ---------- */
+  function firstUndone(except) {
+    for (let i = 1; i <= N; i++) { const x = S.days[i]; if (i !== except && !(x && (x.done || x.attempts > 0))) return i; }
+    return null;
+  }
+  function applyNext() {
+    const nx = S.plan.next; if (!nx) return;
+    let day = nx.day;
+    if (nx.mode === "repeat" && day) {
+      const old = S.days[day] || blankDay();
+      S.days[day] = blankDay(); S.days[day].attempts = (old.attempts || 0) + 1;
+    } else {
+      while (day !== null && S.days[day] && S.days[day].done) day = day < N ? day + 1 : null;
+      if (day === null && nx.day !== null) { day = firstUndone(null); if (day) nx.reason = "Day " + day + ": not done yet."; }
+    }
+    S.plan = { day: day, mode: nx.mode, extra: nx.extra, reason: nx.reason, next: null };
+    save();
+  }
+  function rollover() {
+    const p = S.plan; if (!p.day || !p.next) return;
+    const ds = S.days[p.day];
+    if (ds && ds.done && ds.doneDate < todayStr()) applyNext();
+  }
+  function decide(d, st) {
+    const wasRepeat = S.plan.mode === "repeat";
+    const extra = st.weakType;
+    const tail = extra ? ' Extra drill: 3 more items on "' + DATA.mistakeTypes[extra].label + '".' : "";
+    if ((st.hard >= 3 || st.errors >= 6) && !wasRepeat) return { day: d, mode: "repeat", extra: extra, reason: "Day " + d + " again, one more time: " + st.hard + ' "hard" and ' + st.errors + " errors last time. The second time will be easier." + tail };
+    if (st.easy >= 5 && st.errors <= 1 && d + 2 <= N) return { day: d + 2, mode: "normal", extra: extra, reason: "You move up to Day " + (d + 2) + ": " + st.easy + ' "easy" and ' + st.errors + " error(s) on Day " + d + ". Day " + (d + 1) + ' stays open in "All days".' + tail };
+    if (d + 1 <= N) return { day: d + 1, mode: "normal", extra: extra, reason: "Day " + (d + 1) + ", the next day in order." + tail };
+    const back = firstUndone(d);
+    if (back) return { day: back, mode: "normal", extra: extra, reason: "Day " + back + ": you skipped it when you moved up. Do it now to finish the " + N + " days." + tail };
+    return { day: null, mode: "normal", extra: null, reason: "You have finished all the days. " + DATA.settings.teacher + " will add new days." };
+  }
+
+  /* ---------- items of the day ---------- */
+  function extraIds(d) {
+    const ds = dayState(d);
+    if (ds.extraIds) return ds.extraIds;
+    if (S.plan.day !== d || !S.plan.extra) return [];
+    const day = DATA.days[d - 1], t = S.plan.extra;
+    const cand = DATA.mistakePool.filter(function (i) { return i.type === t && day.drill.indexOf(i.id) < 0; });
+    cand.sort(function (a, b) { return (S.itemErr[b.id] || 0) - (S.itemErr[a.id] || 0); });
+    ds.extraIds = cand.slice(0, 3).map(function (i) { return i.id; });
+    save();
+    return ds.extraIds;
+  }
+  function buildItems(d) {
+    ITEMS = {};
+    const day = DATA.days[d - 1];
+    day.listening.parts.forEach(function (p, i) { ITEMS["L" + i] = { sec: "listening", kind: p.kind, def: p }; });
+    day.dictation.forEach(function (t, i) { ITEMS["D" + i] = { sec: "dictation", kind: "dict", def: { text: t } }; });
+    ITEMS.S = { sec: "synonyms", kind: "syn", def: { pairs: day.synonyms } };
+    day.drill.forEach(function (id) { const it = POOL[id]; if (it) ITEMS["M." + id] = { sec: "mistakes", kind: it.kind, def: it, mtype: it.type }; });
+    extraIds(d).forEach(function (id) { const it = POOL[id]; if (it) ITEMS["X." + id] = { sec: "mistakes", kind: it.kind, def: it, mtype: it.type, extra: true }; });
+  }
+
+  function evaluate(d, id) {
+    const it = ITEMS[id], a = dayState(d).answers, def = it.def;
+    if (it.kind === "mc") {
+      const v = a[id];
+      return { answered: v !== undefined && v !== "", ok: Number(v) === def.answer && v !== undefined && v !== "", answer: def.options[def.answer] };
+    }
+    if (it.kind === "gap") {
+      let ok = true, answered = false;
+      def.answers.forEach(function (alt, i) {
+        const v = a[id + "." + i] || "";
+        if (v.trim()) answered = true;
+        const alts = [].concat(alt);
+        const good = def.strict ? alts.indexOf(tidy(v)) >= 0 : alts.map(norm).indexOf(norm(v)) >= 0;
+        if (!good) ok = false;
+      });
+      const near = !ok && def.strict && def.answers.every(function (alt, i) { return [].concat(alt).map(norm).indexOf(norm(a[id + "." + i] || "")) >= 0; });
+      return { answered: answered, ok: ok, near: near, answer: def.answers.map(function (x) { return [].concat(x)[0]; }).join(" / ") };
+    }
+    if (it.kind === "order") {
+      const arr = a[id] || [];
+      const s = arr.map(function (i) { return def.chunks[i]; }).join(" ");
+      return { answered: arr.length > 0, ok: arr.length === def.chunks.length && def.answers.indexOf(s) >= 0, answer: def.answers[0] };
+    }
+    if (it.kind === "fix") {
+      const v = tidy(a[id]);
+      const ok = def.answers.indexOf(v) >= 0;
+      return { answered: !!v, ok: ok, near: !ok && def.answers.map(norm).indexOf(norm(v)) >= 0, answer: def.answers[0] };
+    }
+    if (it.kind === "dict") {
+      const exp = def.text, v = tidy(a[id]);
+      const wordsOk = !!v && norm(v) === norm(exp);
+      const expDays = exp.match(DAYNAMES) || [];
+      const capRel = expDays.length > 0, qRel = /\?$/.test(exp);
+      const flags = [];
+      if (wordsOk && capRel && !expDays.every(function (dn) { return v.indexOf(dn) >= 0; })) flags.push("cap");
+      if (wordsOk && qRel && !/\?$/.test(v)) flags.push("qm");
+      return { answered: !!v, ok: wordsOk && flags.length === 0, wordsOk: wordsOk, flags: flags, capRel: capRel, qRel: qRel, answer: exp };
+    }
+    if (it.kind === "syn") {
+      let wrong = 0, answered = false; const bad = [];
+      def.pairs.forEach(function (p, i) { const v = a["S." + i]; if (v !== undefined && v !== "") answered = true; if (String(v) !== String(i)) { wrong++; bad.push(i); } });
+      return { answered: answered, ok: wrong === 0, wrong: wrong, bad: bad, answer: def.pairs.map(function (p) { return p[0] + " = " + p[1]; }).join("; ") };
+    }
+    return { answered: false, ok: false, answer: "" };
+  }
+
+  function check(d, id) {
+    const ds = dayState(d), r = evaluate(d, id), it = ITEMS[id];
+    const fb = document.getElementById("fb-" + id);
+    if (!r.answered) { if (fb) { fb.className = "fb warn"; fb.textContent = "Write or choose an answer first."; } return; }
+    if (!ds.checks[id]) {
+      ds.checks[id] = { first: r.ok, ok: r.ok, wrong: r.wrong || 0, flags: r.flags || [] };
+      if (it.mtype) logMistake(it.mtype, r.ok, it.def.id);
+      if (it.kind === "dict" && r.wordsOk) {
+        if (r.capRel) logMistake("cap", r.flags.indexOf("cap") < 0);
+        if (r.qRel) logMistake("qm", r.flags.indexOf("qm") < 0);
+      }
+    } else { ds.checks[id].ok = r.ok; }
+    save(); showFb(d, id); renderTop();
+  }
+
+  function showFb(d, id) {
+    const el = document.getElementById("fb-" + id); if (!el) return;
+    const c = dayState(d).checks[id];
+    if (!c) { el.className = "fb"; el.innerHTML = ""; return; }
+    const r = evaluate(d, id), it = ITEMS[id];
+    const why = it.def.why ? ' <span class="why">' + esc(it.def.why) + "</span>" : "";
+    let h = "", cls = "fb ";
+    if (it.kind === "syn") {
+      it.def.pairs.forEach(function (p, i) { const s = document.getElementById("syn-" + i); if (s) s.setAttribute("aria-invalid", r.bad.indexOf(i) >= 0 ? "true" : "false"); });
+      if (r.ok) { cls += "ok"; h = "<strong>Correct.</strong> " + it.def.pairs.length + " / " + it.def.pairs.length + "."; }
+      else { cls += "no"; h = "<strong>" + (it.def.pairs.length - r.wrong) + " / " + it.def.pairs.length + ".</strong> Change the marked ones and check again. " + (c.shown ? '<span class="ans">Answer: ' + esc(r.answer) + "</span>" : '<button type="button" class="link" data-show="' + id + '">Show answer</button>'); }
+    } else if (r.ok) {
+      cls += "ok"; h = "<strong>Correct.</strong>" + (it.kind === "dict" ? ' <span class="why">' + esc(r.answer) + "</span>" : why);
+    } else {
+      cls += "no"; h = "<strong>Not yet.</strong> ";
+      if (it.kind === "dict" && r.wordsOk) h += "The words are right. " + (r.flags.indexOf("cap") >= 0 ? "Missing: the capital letter on the day. " : "") + (r.flags.indexOf("qm") >= 0 ? "Missing: the question mark. " : "");
+      else if (r.near) h += "The words are right. Check the capital letter and the last mark. ";
+      else if (it.kind === "dict") h += "Listen again and compare each word. ";
+      h += c.shown ? '<span class="ans">Answer: ' + esc(r.answer) + "</span>" + why : '<button type="button" class="link" data-show="' + id + '">Show answer</button>';
+    }
+    el.className = cls; el.innerHTML = h;
+  }
+
+  function dayStats(d) {
+    const ds = dayState(d); let errors = 0; const byType = {};
+    Object.keys(ds.checks).forEach(function (id) {
+      const c = ds.checks[id], it = ITEMS[id];
+      if (id === "S") errors += c.wrong || 0; else if (!c.first) errors++;
+      if (it && it.mtype && !c.first) byType[it.mtype] = (byType[it.mtype] || 0) + 1;
+      (c.flags || []).forEach(function (f) { byType[f] = (byType[f] || 0) + 1; });
+    });
+    let hard = 0, easy = 0, right = 0;
+    SECTIONS.forEach(function (s) { const r = ds.ratings[s.id]; if (r === "hard") hard++; if (r === "easy") easy++; if (r === "right") right++; });
+    let weakType = null;
+    Object.keys(byType).forEach(function (t) { if (!weakType || byType[t] > byType[weakType] || (byType[t] === byType[weakType] && mstat(t).err > mstat(weakType).err)) weakType = t; });
+    return { errors: errors, hard: hard, easy: easy, right: right, byType: byType, weakType: weakType };
+  }
+
+  /* ---------- report text (email and download) ---------- */
+  function ansText(d, id) {
+    const it = ITEMS[id], a = dayState(d).answers, def = it.def;
+    if (it.kind === "mc") { const v = a[id]; return v === undefined || v === "" ? "(no answer)" : def.options[Number(v)]; }
+    if (it.kind === "gap") return def.answers.map(function (x, i) { return a[id + "." + i] || "(empty)"; }).join(" / ");
+    if (it.kind === "order") { const arr = a[id] || []; return arr.length ? arr.map(function (i) { return def.chunks[i]; }).join(" ") : "(no answer)"; }
+    if (it.kind === "syn") return def.pairs.map(function (p, i) { const v = a["S." + i]; return p[0] + " = " + (v === undefined || v === "" ? "(empty)" : def.pairs[Number(v)][1]); }).join("; ");
+    return a[id] ? tidy(a[id]) : "(no answer)";
+  }
+  function statusText(ds, id) {
+    const c = ds.checks[id]; if (!c) return "not checked";
+    if (id === "S") return c.wrong ? c.wrong + " wrong on first try" : "all correct on first try";
+    return c.first ? "correct on first try" : (c.ok ? "wrong on first try, then corrected" : "wrong on first try");
+  }
+  function buildReport(d) {
+    const day = DATA.days[d - 1], ds = dayState(d), st = dayStats(d), L = [], a = ds.answers;
+    L.push(DATA.profile.name + " | Daily practice v" + DATA.version.number);
+    L.push("Day " + d + ": " + day.title + " (" + day.level + ")" + (ds.attempts ? " | review run " + (ds.attempts + 1) : ""));
+    L.push("Date: " + niceDate(ds.doneDate || todayStr()) + (ds.done ? "" : " (day not finished)"));
+    L.push("Ratings: " + SECTIONS.map(function (s) { return s.n + " " + s.title + ": " + (ds.ratings[s.id] || "no rating"); }).join(" | "));
+    L.push("Errors on first try: " + st.errors);
+    L.push("", "1 ESSENTIAL PHRASES");
+    L.push("Said twice: " + day.phrases.filter(function (p, i) { return ds.ticks["P" + i]; }).length + " / " + day.phrases.length);
+    L.push("", "2 LISTENING (" + DATA.recordings[day.listening.rec].source + " " + DATA.recordings[day.listening.rec].title + ")");
+    day.listening.parts.forEach(function (p, i) { L.push(p.range[0] + "-" + p.range[1] + " | " + (p.q || p.text) + " | my answer: " + ansText(d, "L" + i) + " | " + statusText(ds, "L" + i)); });
+    L.push("", "3 SHADOWING");
+    day.shadowing.forEach(function (p, i) { L.push(p.range[0] + "-" + p.range[1] + " | echo x2: " + (ds.ticks["E" + i] ? "yes" : "no") + " | shadow x3: " + (ds.ticks["H" + i] ? "yes" : "no")); });
+    L.push("Hardest part and why: " + (a.shadowNote ? tidy(a.shadowNote) : "(nothing written)"));
+    L.push("", "4 DICTATION");
+    day.dictation.forEach(function (t, i) { L.push((i + 1) + ". I wrote: " + ansText(d, "D" + i) + " | " + statusText(ds, "D" + i)); });
+    L.push("", "5 SYNONYMS");
+    L.push(ansText(d, "S") + " | " + statusText(ds, "S"));
+    L.push("", "6 MY MISTAKES");
+    Object.keys(ITEMS).forEach(function (id) {
+      const it = ITEMS[id]; if (it.sec !== "mistakes") return;
+      L.push("[" + DATA.mistakeTypes[it.mtype].label + (it.extra ? ", extra" : "") + "] " + (it.def.q || it.def.text || it.def.wrong || "Order: " + it.def.chunks.join(" / ")) + " | my answer: " + ansText(d, id) + " | " + statusText(ds, id));
+    });
+    L.push("", "7 SPEAKING TASK");
+    L.push("Task: " + day.speaking.task);
+    L.push("Self-check: " + day.speaking.check.filter(function (c, i) { return ds.ticks["C" + i]; }).length + " / " + day.speaking.check.length + " ticked");
+    day.speaking.check.forEach(function (c, i) { L.push((ds.ticks["C" + i] ? "[x] " : "[ ] ") + c); });
+    L.push("My notes: " + (a.speakNote ? tidy(a.speakNote) : "(nothing written)"));
+    if (ds.done && S.plan.day === d && S.plan.next) L.push("", "Next: " + S.plan.next.reason);
+    return L.join("\n");
+  }
+  function allText() {
+    const L = [], d = currentDay();
+    L.push(DATA.profile.name + " | Daily practice v" + DATA.version.number + " | all progress", "Downloaded: " + niceDate(todayStr()), "Goal: " + DATA.profile.goal + " " + DATA.profile.target + ".", "");
+    L.push("Days done: " + daysDone() + " / " + N + " | Streak: " + streak() + " day(s) | Mistakes fixed: " + fixedCount() + " / " + TYPES.length, "");
+    L.push("MY MISTAKES (first try)");
+    TYPES.forEach(function (t) { const m = mstat(t); L.push(DATA.mistakeTypes[t].label + ": " + m.ok + " right, " + m.err + " wrong, " + m.run + " right in a row" + (m.run >= 5 ? " (fixed)" : "")); });
+    L.push("", "HISTORY");
+    if (!S.history.length) L.push("(no day finished yet)");
+    S.history.forEach(function (h) { L.push(h.date + " | Day " + h.day + " | errors " + h.errors + " | easy " + h.easy + ", right " + h.right + ", hard " + h.hard + (h.next ? " | next: " + h.next : "")); });
+    S.reports.forEach(function (r) { L.push("", "==================================================", r.text); });
+    if (d && !dayState(d).done) L.push("", "================= IN PROGRESS ====================", buildReport(d));
+    return L.join("\n");
+  }
+  function fallbackCopy(t) {
+    const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; } ta.remove(); return ok;
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function () { return true; }).catch(function () { return fallbackCopy(t); });
+    return Promise.resolve(fallbackCopy(t));
+  }
+  function endMsg(cls, text) { const el = document.getElementById("endmsg"); if (el) { el.className = "fb " + cls; el.textContent = text; } }
+  function sendDay(d, mail) {
+    const txt = buildReport(d);
+    copyText(txt).then(function (ok) {
+      if (mail) {
+        const subject = DATA.profile.name + " | Day " + d + " answers | " + todayStr();
+        const body = txt.length <= 1400 ? txt : "My Day " + d + " answers are copied. I paste them here (Ctrl+V):\n\n";
+        window.location.href = "mailto:" + DATA.settings.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        endMsg(ok ? "ok" : "warn", (ok ? "Answers copied. " : "Copy did not work: use the download button. ") + "Your email opens now: paste your answers, then press Send yourself. If no email opens, write to " + DATA.settings.email + ".");
+      } else endMsg(ok ? "ok" : "warn", ok ? "Answers copied. Paste them where you want (Ctrl+V)." : "Copy did not work in this browser: use the download button.");
+    });
+  }
+  function downloadAll() {
+    const blob = new Blob(["﻿" + allText()], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = DATA.profile.name.toLowerCase() + "-progress-" + todayStr() + ".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  /* ---------- voices and audio ---------- */
+  function say(text) {
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { toast("No synthetic voice in this browser. Read the phrase aloud, or try another browser."); return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = S.settings.lang; u.rate = S.settings.slow ? 0.75 : 1;
+    const v = window.speechSynthesis.getVoices().filter(function (x) { return x.lang && x.lang.replace("_", "-").toLowerCase() === u.lang.toLowerCase(); })[0];
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }
+  const player = new Audio(); let playRec = null, startAt = 0, stopAt = null;
+  player.preload = "none";
+  player.addEventListener("timeupdate", function () {
+    if (stopAt !== null && player.currentTime >= stopAt) { if (S.settings.loop) player.currentTime = startAt; else { player.pause(); stopAt = null; } }
+  });
+  player.addEventListener("error", function () { if (playRec) toast("The audio did not load. Check your internet connection."); });
+  function playRange(rec, a, b) {
+    const url = DATA.recordings[rec].audioUrl; if (!url) return;
+    if (playRec !== rec) { player.src = url; playRec = rec; }
+    startAt = a; stopAt = b; player.playbackRate = Number(S.settings.speed) || 1;
+    function go() { try { player.currentTime = a; } catch (e) { /* not seekable yet */ } const p = player.play(); if (p && p.catch) p.catch(function () { toast("The audio did not start. Check your internet connection."); }); }
+    if (player.readyState >= 1) go(); else { player.addEventListener("loadedmetadata", go, { once: true }); player.load(); }
+  }
+  function startTimer(secs) {
+    clearInterval(timerId); let left = secs; const out = document.getElementById("timer-out"); if (!out) return;
+    out.textContent = left + " s";
+    timerId = setInterval(function () { left--; out.textContent = left > 0 ? left + " s" : "Time. Now tick the self-check."; if (left <= 0) clearInterval(timerId); }, 1000);
+  }
+
+  /* ---------- render: header ---------- */
+  function renderTop() {
+    const p = DATA.profile, done = daysDone(), cur = S.plan.day;
+    let cells = "";
+    for (let d = 1; d <= N; d++) { const ds = S.days[d]; cells += '<li class="cell' + (ds && (ds.done || ds.attempts > 0) ? " full" : "") + (d === cur ? " now" : "") + '"><span>' + d + "</span></li>"; }
+    elTop.innerHTML =
+      '<p class="eyebrow">Fluency Blocks · Daily practice · version ' + esc(DATA.version.number) + "</p>" +
+      "<h1>" + esc(p.name) + ", " + DATA.settings.minutes + " minutes a day to B2</h1>" +
+      '<p class="goal"><strong>Your goal:</strong> ' + esc(p.goal) + " From " + esc(p.level) + " to " + esc(p.target) + ": " + esc(p.goals.join(", ")) + ".</p>" +
+      '<div class="meters">' +
+      '<div class="meter"><b>' + done + "/" + N + "</b><span>days done</span></div>" +
+      '<div class="meter"><b>' + streak() + "</b><span>day streak</span></div>" +
+      '<div class="meter"><b>' + fixedCount() + "/" + TYPES.length + "</b><span>mistakes fixed</span></div>" +
+      "</div>" +
+      '<ol class="cells" aria-label="Battery of days: ' + done + " of " + N + ' done">' + cells + "</ol>" +
+      '<p class="date">Today: ' + niceDate(todayStr()) + (storageOK ? "" : " · Warning: this browser does not save your answers. Download them before you close the page.") + "</p>";
+  }
+
+  /* ---------- render: one day ---------- */
+  function audioHead(recId) {
+    const r = DATA.recordings[recId];
+    let h = '<p class="rec"><span class="tag human">Human recording</span> ' + esc(r.source) + " · " + esc(r.title) + " · " + r.length + " · " + esc(r.voices) + "</p>";
+    if (r.audioUrl) {
+      h += '<div class="audiobar" role="group" aria-label="Audio speed"><span>Speed:</span>' +
+        [0.75, 0.9, 1].map(function (v) { return '<button type="button" class="speed" data-speed="' + v + '" aria-pressed="' + (Number(S.settings.speed) === v) + '">' + v + "x</button>"; }).join("") +
+        '<label class="tick"><input type="checkbox" data-set="loop"' + (S.settings.loop ? " checked" : "") + "> loop the part</label></div>";
+    } else {
+      h += '<p class="notice"><strong>Audio:</strong>' + " play these exact parts in your cahier, Day " + r.cahierDay + ": the ▶ buttons there use the same time ranges. " +
+        '<a href="' + esc(DATA.settings.cahierUrl) + '" target="_blank" rel="noopener">Open my cahier</a> (internet needed).</p>';
+    }
+    return h;
+  }
+  function rangeUI(recId, p) {
+    const r = DATA.recordings[recId], label = p.range[0] + "–" + p.range[1];
+    if (r.audioUrl) return '<button type="button" class="play" data-play="' + recId + '" data-a="' + sec(p.range[0]) + '" data-b="' + sec(p.range[1]) + '" aria-label="Play from ' + p.range[0] + " to " + p.range[1] + '">▶ ' + label + "</button>";
+    return '<span class="range">' + label + "</span>" + (p.src === "script" ? ' <span class="hint">In the cahier script: press ▶ ' + p.range[0] + ", stop at " + p.range[1] + ".</span>" : "");
+  }
+  function orderInner(d, id) {
+    const def = ITEMS[id].def, arr = dayState(d).answers[id] || [];
+    const ord = shuffled(def.chunks.length, d + ":" + id);
+    if (ord.every(function (v, i) { return v === i; })) ord.push(ord.shift());
+    const built = arr.map(function (i) { return '<button type="button" class="chunk on" data-ord="' + id + '" data-i="' + i + '" data-op="rm">' + esc(def.chunks[i]) + "</button>"; }).join("") || '<span class="ph">Your sentence comes here</span>';
+    const bank = ord.filter(function (i) { return arr.indexOf(i) < 0; }).map(function (i) { return '<button type="button" class="chunk" data-ord="' + id + '" data-i="' + i + '" data-op="add">' + esc(def.chunks[i]) + "</button>"; }).join("");
+    return '<div class="built">' + built + '</div><div class="bank">' + bank + "</div>";
+  }
+  function itemUI(d, id) {
+    const it = ITEMS[id], def = it.def, a = dayState(d).answers;
+    const noAuto = ' autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+    if (it.kind === "mc") {
+      return '<fieldset class="mc"><legend>' + esc(def.q) + "</legend>" + shuffled(def.options.length, d + ":" + id).map(function (i) {
+        return '<label class="opt"><input type="radio" name="r-' + id + '" value="' + i + '" data-k="' + id + '"' + (String(a[id]) === String(i) ? " checked" : "") + "> <span>" + esc(def.options[i]) + "</span></label>";
+      }).join("") + "</fieldset>";
+    }
+    if (it.kind === "gap") {
+      const parts = def.text.split("___"); let h = '<p class="q gapline">';
+      parts.forEach(function (t, i) { h += esc(t); if (i < parts.length - 1) h += '<input type="text" class="gap" data-k="' + id + "." + i + '" value="' + esc(a[id + "." + i] || "") + '" aria-label="Missing word ' + (i + 1) + '"' + noAuto + ">"; });
+      return h + "</p>";
+    }
+    if (it.kind === "order") return '<p class="q">Put the parts in the right order. Tap a part to add it. Tap it again to remove it.</p><div class="order" id="ord-' + id + '">' + orderInner(d, id) + "</div>";
+    if (it.kind === "fix") return '<p class="q">Correct this sentence: <span class="wrong">' + esc(def.wrong) + '</span></p><input type="text" class="line" data-k="' + id + '" value="' + esc(a[id] || "") + '" aria-label="Your corrected sentence"' + noAuto + ">";
+    return "";
+  }
+  function checkRow(id) { return '<div class="row"><button type="button" class="btn small" data-check="' + id + '">Check</button></div><div class="fb" id="fb-' + id + '" aria-live="polite"></div>'; }
+  function voiceBar() { return '<p class="voicebar"><span class="tag synth">Synthetic voice (computer)</span> <label class="tick"><input type="checkbox" data-set="slow"' + (S.settings.slow ? " checked" : "") + "> slow</label></p>"; }
+  function block(d, s, action, fr, inner) {
+    const r = dayState(d).ratings[s.id] || "";
+    return '<section class="block" id="sec-' + s.id + '" aria-labelledby="h-' + s.id + '">' +
+      '<header class="bhead"><span class="num" aria-hidden="true">' + s.n + '</span><div><h3 id="h-' + s.id + '">Section ' + s.n + " · " + s.title + ' <span class="time">' + s.min + " min</span></h3>" +
+      '<p class="action"><strong>Action:</strong> ' + action + "</p></div></header>" + frBox(fr) + inner +
+      '<div class="rate" role="group" aria-label="How was section ' + s.n + '?"><span>How was section ' + s.n + "?</span>" +
+      ["easy", "right", "hard"].map(function (v) { return '<button type="button" class="ratebtn" data-rate="' + s.id + '" data-v="' + v + '" aria-pressed="' + (r === v) + '">' + cap(v) + "</button>"; }).join("") +
+      "</div></section>";
+  }
+
+  function renderDay(d) {
+    const day = DATA.days[d - 1], ds = dayState(d), recId = day.listening.rec, isPlan = S.plan.day === d;
+    const tk = function (k) { return ds.ticks[k] ? " checked" : ""; };
+    let h = '<section class="dayhead" aria-labelledby="dayttl">';
+    h += '<p class="kicker">Day ' + d + " of " + N + ' <span class="lvl">' + esc(day.level) + "</span> about " + DATA.settings.minutes + " minutes</p>";
+    h += '<h2 id="dayttl" tabindex="-1">' + esc(day.title) + "</h2>";
+    h += '<p class="situation">' + esc(day.situation) + "</p>" + frBox("<p>" + esc(day.situationFr) + "</p>");
+    if (!isPlan) h += '<p class="banner info">You opened this day from "All days". <button type="button" class="link" data-act="back">Back to today\'s day</button></p>';
+    else {
+      if (S.plan.mode === "repeat") h += '<p class="banner info"><strong>Review day.</strong> Same day, one more time, with empty boxes.</p>';
+      if (S.plan.reason) h += '<p class="why-day"><strong>Why this day:</strong> ' + esc(S.plan.reason) + "</p>";
+    }
+    if (ds.done) {
+      const st = dayStats(d);
+      h += '<div class="banner done" id="donebanner" tabindex="-1"><p><strong>Day ' + d + " done.</strong> Errors on first try: " + st.errors + ". Ratings: " + st.easy + " easy, " + st.right + " right, " + st.hard + " hard.</p>";
+      if (isPlan && S.plan.next) h += "<p><strong>Next:</strong> " + esc(S.plan.next.reason) + '</p><p>Come back tomorrow, or <button type="button" class="link" data-act="next-now">start the next day now</button>.</p>';
+      h += '<p>Now send your answers: <a href="#sec-end">go to "End of Day ' + d + '"</a>.</p></div>';
+    }
+    h += '<p class="hw"><strong>Today\'s homework:</strong> Day ' + d + ", sections 1 to 7, " + DATA.settings.minutes + ' minutes. Then press "Send Day ' + d + " answers to " + esc(DATA.settings.teacher) + '".</p>';
+    h += '<ol class="todo">' + SECTIONS.map(function (s) { return '<li><a href="#sec-' + s.id + '">' + s.title + "</a> <span>" + s.min + " min</span></li>"; }).join("") + "</ol></section>";
+
+    /* 1 phrases */
+    let inner = voiceBar() + '<ul class="phrases">' + day.phrases.map(function (p, i) {
+      return '<li><button type="button" class="tts" data-say="' + esc(p.en) + '" aria-label="Listen, synthetic voice: ' + esc(p.en) + '">▶</button><span class="en">' + esc(p.en) + '</span><label class="tick"><input type="checkbox" data-tick="P' + i + '"' + tk("P" + i) + "> said twice</label></li>";
+    }).join("") + "</ul>";
+    h += block(d, SECTIONS[0], "press ▶, listen, then say each phrase aloud twice. Tick the box.",
+      "<p>Appuyez sur ▶ (voix de synthèse), écoutez, puis dites chaque phrase deux fois à voix haute. Cochez ensuite la case.</p><ol>" + day.phrases.map(function (p) { return "<li>" + esc(p.fr) + "</li>"; }).join("") + "</ol>", inner);
+
+    /* 2 listening */
+    inner = audioHead(recId) + day.listening.parts.map(function (p, i) {
+      const id = "L" + i;
+      return '<div class="item"><p class="where">Part ' + (i + 1) + " · " + rangeUI(recId, p) + "</p>" + itemUI(d, id) + checkRow(id) +
+        '<details class="script"><summary>Script line (open after your answer)</summary><p>' + esc(p.script || p.why) + '</p><p class="small">Automatic transcript: small errors are possible. Full script: your cahier, Day ' + DATA.recordings[recId].cahierDay + ".</p></details></div>";
+    }).join("");
+    h += block(d, SECTIONS[1], "play each part two or three times, no script. Answer, press Check, then open the script line.",
+      "<p>Écoutez chaque passage deux ou trois fois, sans le script. Répondez, appuyez sur « Check », puis ouvrez la ligne du script. Objectif : séparer les mots dans la parole enchaînée.</p>", inner);
+
+    /* 3 shadowing */
+    inner = audioHead(recId) + '<ul class="shadow">' + day.shadowing.map(function (p, i) {
+      return '<li><p class="where">' + rangeUI(recId, p) + '</p><p class="say">' + esc(p.text) + '</p><p class="ticks"><label class="tick"><input type="checkbox" data-tick="E' + i + '"' + tk("E" + i) + '> echo ×2</label><label class="tick"><input type="checkbox" data-tick="H' + i + '"' + tk("H" + i) + "> shadow ×3</label></p></li>";
+    }).join("") + '</ul><label class="lbl" for="shadowNote">Which part was hardest, and why? (sounds, speed, linking)</label><textarea id="shadowNote" data-k="shadowNote" rows="2">' + esc(ds.answers.shadowNote || "") + "</textarea>";
+    h += block(d, SECTIONS[2], "human voices only. Echo each part twice (listen, pause, repeat). Then shadow it three times (speak with the speaker). Start at 0.75x.",
+      "<p>Voix humaines uniquement. Écho : écoutez, mettez en pause, répétez (2 fois). Shadowing : parlez en même temps que le locuteur, sans vous arrêter (3 fois). Commencez à 0,75x, puis passez à 1x.</p>", inner);
+
+    /* 4 dictation */
+    inner = voiceBar() + '<ol class="dict">' + day.dictation.map(function (t, i) {
+      const id = "D" + i;
+      return '<li><div class="dictrow"><button type="button" class="tts" data-dict="' + i + '" aria-label="Play sentence ' + (i + 1) + ', synthetic voice">▶</button><input type="text" class="line" data-k="' + id + '" value="' + esc(ds.answers[id] || "") + '" aria-label="Write sentence ' + (i + 1) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>' + checkRow(id) + "</li>";
+    }).join("") + "</ol>";
+    h += block(d, SECTIONS[3], "press ▶, write the sentence, press Check. Three listens maximum.",
+      "<p>Voix de synthèse. Appuyez sur ▶, écrivez la phrase, puis appuyez sur « Check ». Trois écoutes au maximum. Attention à la majuscule des jours et au point d'interrogation.</p>", inner);
+
+    /* 5 synonyms */
+    const ord = shuffled(day.synonyms.length, d + ":syn");
+    inner = '<ul class="syn">' + day.synonyms.map(function (p, i) {
+      return '<li><label for="syn-' + i + '">' + esc(p[0]) + '</label><span aria-hidden="true">=</span><select id="syn-' + i + '" data-k="S.' + i + '"><option value="">choose</option>' + ord.map(function (j) { return '<option value="' + j + '"' + (String(ds.answers["S." + i]) === String(j) ? " selected" : "") + ">" + esc(day.synonyms[j][1]) + "</option>"; }).join("") + "</select></li>";
+    }).join("") + "</ul>" + checkRow("S");
+    h += block(d, SECTIONS[4], "choose the synonym of each word, then press Check. Say each pair aloud.",
+      "<p>Choisissez le synonyme de chaque mot, puis appuyez sur « Check ». Dites chaque paire à voix haute.</p>", inner);
+
+    /* 6 mistakes */
+    inner = ""; let extraStarted = false;
+    Object.keys(ITEMS).forEach(function (id) {
+      const it = ITEMS[id]; if (it.sec !== "mistakes") return;
+      if (it.extra && !extraStarted) { extraStarted = true; inner += '<p class="banner info"><strong>Extra drill</strong> on "' + esc(DATA.mistakeTypes[it.mtype].label) + '": this mistake came back last time.</p>'; }
+      inner += '<div class="item"><p class="chip">' + esc(DATA.mistakeTypes[it.mtype].label) + "</p>" + itemUI(d, id) + checkRow(id) + "</div>";
+    });
+    h += block(d, SECTIONS[5], "answer each item, press Check, then say the correct sentence aloud.",
+      "<p>Vos six erreurs relevées en cours :</p><ul>" + TYPES.map(function (t) { return "<li>" + esc(DATA.mistakeTypes[t].fr) + "</li>"; }).join("") + "</ul>", inner);
+
+    /* 7 speaking */
+    const sp = day.speaking;
+    inner = '<p class="task">' + esc(sp.task) + '</p><div class="row"><button type="button" class="btn" data-timer="' + sp.seconds + '">Start the ' + sp.seconds + '-second timer</button><span id="timer-out" class="timer" aria-live="polite"></span></div>' +
+      '<fieldset class="selfcheck"><legend>Self-check after you speak</legend>' + sp.check.map(function (c, i) { return '<label class="tick"><input type="checkbox" data-tick="C' + i + '"' + tk("C" + i) + "> " + esc(c) + "</label>"; }).join("") + "</fieldset>" +
+      '<label class="lbl" for="speakNote">Notes (optional): one thing to say better tomorrow</label><textarea id="speakNote" data-k="speakNote" rows="2">' + esc(ds.answers.speakNote || "") + "</textarea>" +
+      '<details class="script"><summary>Model answer (open after you speak)</summary><p>' + esc(sp.model) + "</p></details>";
+    h += block(d, SECTIONS[6], "read the task, press the timer, speak for " + sp.seconds + " seconds. Then tick the self-check.",
+      "<p>" + esc(sp.taskFr) + "</p><p>Parlez d'abord, sans écrire. Cochez ensuite l'auto-évaluation. Le modèle reste fermé jusqu'à la fin.</p>", inner);
+
+    /* end of day */
+    h += '<section class="block end" id="sec-end" aria-labelledby="h-end"><h3 id="h-end">End of Day ' + d + "</h3>" +
+      "<p>1. Press <strong>Finish Day " + d + "</strong>. 2. Press <strong>Send Day " + d + " answers to " + esc(DATA.settings.teacher) + "</strong>: it copies your answers and opens an email. You send the email yourself. Nothing is sent automatically.</p>" +
+      frBox("<p>Appuyez d'abord sur « Finish Day " + d + " ». Le bouton « Send » copie vos réponses et ouvre un e-mail à " + esc(DATA.settings.teacher) + " : vous l'envoyez vous-même. Si l'e-mail ne s'ouvre pas, collez vos réponses (Ctrl+V) dans un nouveau message à " + esc(DATA.settings.email) + ". Rien n'est envoyé automatiquement.</p>") +
+      '<div class="row"><button type="button" class="btn primary" data-act="finish"' + (ds.done ? " disabled" : "") + ">" + (ds.done ? "Day " + d + " finished" : "Finish Day " + d) + "</button>" +
+      '<button type="button" class="btn" data-act="send">✉ Send Day ' + d + " answers to " + esc(DATA.settings.teacher) + "</button>" +
+      '<button type="button" class="btn ghost" data-act="copy">Copy only</button>' +
+      '<button type="button" class="btn ghost" data-act="download">⬇ Download all my progress (.txt)</button>' +
+      '<button type="button" class="btn ghost" data-act="print">Print / PDF</button></div>' +
+      '<div class="fb" id="endmsg" aria-live="polite"></div></section>';
+
+    elToday.innerHTML = h;
+    Object.keys(dayState(d).checks).forEach(function (id) { if (ITEMS[id]) showFb(d, id); });
+  }
+
+  function renderFinished() {
+    let worst = null;
+    S.history.forEach(function (x) { if (!worst || x.errors > worst.errors) worst = x; });
+    elToday.innerHTML = '<section class="dayhead"><p class="kicker">All ' + N + ' days done</p><h2 id="dayttl" tabindex="-1">The battery is full.</h2>' +
+      "<p class=\"situation\">You have finished every day in this version. Send your progress to " + esc(DATA.settings.teacher) + ". He will add new days.</p>" +
+      (worst ? '<p class="why-day"><strong>One more round:</strong> Day ' + worst.day + " had the most errors (" + worst.errors + '). Open it again in "All days".</p>' : "") +
+      '<div class="row"><button type="button" class="btn primary" data-act="download">⬇ Download all my progress (.txt)</button></div><div class="fb" id="endmsg" aria-live="polite"></div></section>';
+  }
+
+  /* ---------- render: panels ---------- */
+  function panel(id, title, inner) { return '<details class="panel" id="p-' + id + '"' + (openPanels[id] ? " open" : "") + "><summary><h2>" + title + "</h2></summary><div class=\"pbody\">" + inner + "</div></details>"; }
+  function renderPanels() {
+    let h = "";
+    /* progress */
+    let t = '<div class="meters light"><div class="meter"><b>' + daysDone() + "/" + N + '</b><span>days done</span></div><div class="meter"><b>' + streak() + '</b><span>day streak</span></div><div class="meter"><b>' + fixedCount() + "/" + TYPES.length + "</b><span>mistakes fixed</span></div></div>";
+    t += '<table class="tbl"><caption>My mistakes, first try only. Fixed = right 5 times in a row.</caption><thead><tr><th scope="col">Mistake</th><th scope="col">Right</th><th scope="col">Wrong</th><th scope="col">In a row</th></tr></thead><tbody>' +
+      TYPES.map(function (k) { const m = mstat(k); return '<tr><th scope="row">' + esc(DATA.mistakeTypes[k].label) + "</th><td>" + m.ok + "</td><td>" + m.err + "</td><td>" + (m.run >= 5 ? '<span class="fixed">fixed</span>' : m.run + " / 5") + "</td></tr>"; }).join("") + "</tbody></table>";
+    t += "<h3>History</h3>" + (S.history.length ? '<ul class="plain">' + S.history.slice().reverse().map(function (x) { return "<li>" + niceDate(x.date) + ": Day " + x.day + ", " + x.errors + " error(s), " + x.easy + " easy, " + x.right + " right, " + x.hard + " hard.</li>"; }).join("") + "</ul>" : "<p>No day finished yet. Finish Day 1 to start your streak.</p>");
+    h += panel("progress", "Your progress", t);
+    /* all days */
+    t = '<ol class="daylist">' + DATA.days.map(function (day) {
+      const ds = S.days[day.id], r = DATA.recordings[day.listening.rec];
+      const status = ds && ds.done ? "done " + ds.doneDate : (day.id === S.plan.day ? "today" : "open");
+      return '<li><div><strong>Day ' + day.id + " · " + esc(day.title) + '</strong> <span class="lvl">' + esc(day.level) + '</span><br><span class="small">' + esc(r.source) + " " + esc(r.title) + " · " + status + '</span></div><button type="button" class="btn small ghost" data-open="' + day.id + '">Open</button></li>';
+    }).join("") + "</ol>";
+    h += panel("days", "All days", t);
+    /* adaptation */
+    h += panel("adapt", "How this adapts",
+      '<ol class="rules"><li><strong>Repeat:</strong> 3 or more "hard" ratings, or 6 or more errors, and you do the same day again, one time.</li>' +
+      '<li><strong>Extra drill:</strong> an error in "My mistakes" or in the dictation, and the next day adds 3 items on that mistake.</li>' +
+      '<li><strong>Move up:</strong> 5 or more "easy" ratings with 0 or 1 error, and you skip one day. If not, you take the next day in order.</li></ol>' +
+      frBox('<p>Répéter : 3 « hard » ou plus, ou 6 erreurs ou plus, et vous refaites la même journée une fois. Exercice en plus : une erreur dans « My mistakes » ou dans la dictée ajoute 3 questions sur cette erreur le lendemain. Monter : 5 « easy » ou plus avec 0 ou 1 erreur, et vous sautez une journée. Sinon, journée suivante dans l\'ordre. Le changement de journée se fait le lendemain.</p>'));
+    /* recordings */
+    t = '<p>Real speakers only. Same recordings and same time ranges as your cahier.</p><div class="scroll"><table class="tbl"><thead><tr><th scope="col">Recording</th><th scope="col">Length</th><th scope="col">In your cahier</th><th scope="col">Audio link</th><th scope="col">Original page</th></tr></thead><tbody>' +
+      Object.keys(DATA.recordings).map(function (k) {
+        const r = DATA.recordings[k], todo = "in your cahier";
+        return '<tr><th scope="row">' + esc(r.source) + " · " + esc(r.title) + "</th><td>" + r.length + "</td><td>Day " + r.cahierDay + "</td><td>" + (r.audioUrl ? "linked" : todo) + "</td><td>" + (r.pageUrl ? '<a href="' + esc(r.pageUrl) + '" target="_blank" rel="noopener">open</a>' : todo) + "</td></tr>";
+      }).join("") + '</tbody></table></div><p><a href="' + esc(DATA.settings.cahierUrl) + '" target="_blank" rel="noopener">Open my cahier</a> (internet needed).</p>';
+    h += panel("recs", "Recordings", t);
+    /* version */
+    t = "<p>Version " + esc(DATA.version.number) + " · " + niceDate(DATA.version.date) + "</p>" + DATA.version.changes.map(function (c) {
+      return "<h3>Version " + esc(c.version) + (c.date ? " · " + niceDate(c.date) : "") + '</h3><ul class="plain">' + c.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>";
+    }).join("");
+    h += panel("version", "Version and changes", t);
+    /* tools */
+    t = '<p><label for="set-lang">Synthetic voice accent (phrases and dictation only)</label> <select id="set-lang" data-set="lang">' +
+      [["en-GB", "British"], ["en-US", "American"]].map(function (o) { return '<option value="' + o[0] + '"' + (S.settings.lang === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></p>" +
+      '<p class="small">Privacy: your answers are saved only on this device, in this browser. Nothing is sent automatically.</p>' +
+      '<div class="row"><button type="button" class="btn ghost" data-act="download">⬇ Download all my progress (.txt)</button><button type="button" class="btn ghost" data-act="print">Print / PDF</button><button type="button" class="btn ghost danger" data-act="reset">' + (resetArmed ? "Press again to erase everything" : "Reset") + "</button></div>";
+    h += panel("tools", "Voice, download and reset", t);
+    elPanels.innerHTML = h;
+  }
+
+  function render() {
+    const d = currentDay();
+    renderTop();
+    if (d === null || d === undefined) { ITEMS = {}; renderFinished(); } else { buildItems(d); renderDay(d); }
+    renderPanels();
+  }
+  function goTop(id) { const el = document.getElementById(id || "dayttl"); if (el) { el.scrollIntoView({ block: "start" }); try { el.focus({ preventScroll: true }); } catch (e) { /* older browsers */ } } }
+
+  /* ---------- actions ---------- */
+  function finishDay(d) {
+    const ds = dayState(d);
+    const missing = SECTIONS.filter(function (s) { return !ds.ratings[s.id]; });
+    if (missing.length) { endMsg("warn", "Rate these sections first (Easy, Right or Hard): " + missing.map(function (s) { return s.n + " " + s.title; }).join(", ") + "."); return; }
+    const st = dayStats(d);
+    ds.done = true; ds.doneDate = todayStr();
+    let nextReason = "";
+    if (S.plan.day === d) { S.plan.next = decide(d, st); nextReason = S.plan.next.reason; }
+    S.history.push({ day: d, date: ds.doneDate, errors: st.errors, hard: st.hard, easy: st.easy, right: st.right, next: nextReason });
+    S.reports.push({ day: d, date: ds.doneDate, text: buildReport(d) });
+    save(); render(); goTop("donebanner");
+  }
+
+  document.addEventListener("click", function (e) {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = currentDay(), ds = d ? dayState(d) : null, x = b.dataset;
+    if (x.act !== "reset" && resetArmed) { resetArmed = false; }
+    if (x.say) { say(x.say); return; }
+    if (x.dict !== undefined) { say(DATA.days[d - 1].dictation[Number(x.dict)]); return; }
+    if (x.play) { playRange(x.play, Number(x.a), Number(x.b)); return; }
+    if (x.speed) { S.settings.speed = Number(x.speed); player.playbackRate = S.settings.speed; save(); document.querySelectorAll(".speed").forEach(function (s) { s.setAttribute("aria-pressed", String(Number(s.dataset.speed) === S.settings.speed)); }); return; }
+    if (x.check) { check(d, x.check); return; }
+    if (x.show) { ds.checks[x.show].shown = true; save(); showFb(d, x.show); return; }
+    if (x.ord) {
+      const arr = ds.answers[x.ord] || [], i = Number(x.i);
+      if (x.op === "add") arr.push(i); else arr.splice(arr.indexOf(i), 1);
+      ds.answers[x.ord] = arr; saveSoon();
+      document.getElementById("ord-" + x.ord).innerHTML = orderInner(d, x.ord); return;
+    }
+    if (x.rate) {
+      ds.ratings[x.rate] = x.v; save();
+      b.parentNode.querySelectorAll(".ratebtn").forEach(function (r) { r.setAttribute("aria-pressed", String(r === b)); }); return;
+    }
+    if (x.timer) { startTimer(Number(x.timer)); return; }
+    if (x.open) { viewDay = Number(x.open) === S.plan.day ? null : Number(x.open); render(); goTop(); return; }
+    if (x.act === "back") { viewDay = null; render(); goTop(); return; }
+    if (x.act === "next-now") { applyNext(); viewDay = null; render(); goTop(); return; }
+    if (x.act === "finish") { finishDay(d); return; }
+    if (x.act === "send") { sendDay(d, true); return; }
+    if (x.act === "copy") { sendDay(d, false); return; }
+    if (x.act === "download") { downloadAll(); return; }
+    if (x.act === "print") { window.print(); return; }
+    if (x.act === "reset") {
+      if (!resetArmed) { resetArmed = true; b.textContent = "Press again to erase everything"; return; }
+      resetArmed = false; try { localStorage.removeItem(KEY); } catch (err) { /* nothing saved */ }
+      S = fresh(); viewDay = null; render(); goTop(); toast("Everything is erased. You start again at Day 1.");
+    }
+  });
+
+  function onInput(e) {
+    const t = e.target, x = t.dataset, d = currentDay();
+    if (x.set) {
+      S.settings[x.set] = t.type === "checkbox" ? t.checked : t.value; save();
+      if (x.set === "slow" || x.set === "loop") document.querySelectorAll('[data-set="' + x.set + '"]').forEach(function (c) { c.checked = t.checked; });
+      return;
+    }
+    if (!d) return;
+    const ds = dayState(d);
+    if (x.tick) { ds.ticks[x.tick] = t.checked; saveSoon(); return; }
+    if (x.k !== undefined) { if (t.type === "radio" && !t.checked) return; ds.answers[x.k] = t.value; saveSoon(); }
+  }
+  document.addEventListener("input", onInput);
+  document.addEventListener("change", onInput);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    const t = e.target; if (!t.matches || !t.matches("input[type=text][data-k]")) return;
+    const id = t.dataset.k.replace(/\.\d+$/, ""), key = ITEMS[id] ? id : t.dataset.k;
+    if (ITEMS[key]) { e.preventDefault(); onInput(e); check(currentDay(), key); }
+  });
+  elPanels.addEventListener("toggle", function (e) { const p = e.target; if (p.classList && p.classList.contains("panel")) openPanels[p.id.slice(2)] = p.open; }, true);
+  window.addEventListener("beforeunload", function () { clearTimeout(saveTimer); save(); });
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) { /* voices load later */ } }
+
+  rollover();
+  render();
+})();
+
+</script>
+</body>
+</html>
