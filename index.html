@@ -790,7 +790,12 @@ const DATA = {
     let day = nx.day;
     if (nx.mode === "repeat" && day) {
       const old = S.days[day] || blankDay();
-      S.days[day] = blankDay(); S.days[day].attempts = (old.attempts || 0) + 1;
+      /* Keep what the student already wrote. A repeat day used to be reset to a
+         blank state, which erased every answer and tick entered on it. */
+      old.attempts = (old.attempts || 0) + 1;
+      old.done = false;
+      old.doneDate = null;
+      S.days[day] = old;
     } else {
       while (day !== null && S.days[day] && S.days[day].done) day = day < N ? day + 1 : null;
       if (day === null && nx.day !== null) { day = firstUndone(null); if (day) nx.reason = "Day " + day + ": not done yet."; }
@@ -990,7 +995,7 @@ const DATA = {
     L.push("", "HISTORY");
     if (!S.history.length) L.push("(no day finished yet)");
     S.history.forEach(function (h) { L.push(h.date + " | Day " + h.day + " | errors " + h.errors + " | easy " + h.easy + ", right " + h.right + ", hard " + h.hard + (h.next ? " | next: " + h.next : "")); });
-    S.reports.forEach(function (r) { L.push("", "==================================================", r.text); });
+    S.reports.forEach(function (r) { L.push("", "==================================================", buildReport(r.day)); });
     if (d && !dayState(d).done) L.push("", "================= IN PROGRESS ====================", buildReport(d));
     return L.join("\n");
   }
